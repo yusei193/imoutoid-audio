@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>width preview (temporary)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #15151f; }
+  .label {
+    font: 11px/1.6 monospace; color: #8a8aa2; letter-spacing: .1em;
+    text-align: center; padding: 6px 0 4px;
+  }
+  iframe { display: block; margin: 0 auto; border: 0; background: #050508; }
+</style>
+</head>
+<body>
+<div class="label" id="label"></div>
+<iframe id="f" src="./index.html" scrolling="no" title="preview"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get('w') || '390', 10);
+  var f = document.getElementById('f');
+  f.style.width = w + 'px';
+  f.style.height = '900px';
+  document.getElementById('label').textContent = 'PREVIEW ' + w + 'px  (iframe)';
+  f.addEventListener('load', function () {
+    try {
+      var d = f.contentDocument;
+      var fit = function () {
+        var h = Math.max(d.body.scrollHeight, d.documentElement.scrollHeight, 900);
+        f.style.height = h + 'px';
+      };
+      fit();
+      setTimeout(fit, 500);
+      setTimeout(fit, 1500);
+    } catch (e) {}
+  });
+</script>
+</body>
+</html>
