@@ -433,6 +433,7 @@
   a.lcard:hover .cname { color: #b8ffff; }
   .lcard .cdesc {
     margin: 0;
+    padding-right: 24px;
     font-size: 11.5px;
     line-height: 1.75;
     color: #9a9ab2;
@@ -462,6 +463,7 @@
 
   /* 募集中カード */
   .lcard.recruit {
+    grid-column: 1 / -1;
     border: 1px dashed rgba(255,43,214,0.45);
     background:
       linear-gradient(180deg, rgba(255,43,214,0.06), rgba(255,43,214,0.015)),
@@ -480,7 +482,7 @@
   }
   .lcard.recruit .cname { color: #ffd6f6; }
   .lcard.recruit .ctop .tag { color: var(--magenta); border-color: rgba(255,43,214,0.4); background: rgba(255,43,214,0.08); }
-  .lcard.recruit .cdesc { color: #c3b6c9; }
+  .lcard.recruit .cdesc { color: #c3b6c9; max-width: 640px; }
   .lcard .actions {
     display: flex;
     flex-wrap: wrap;
@@ -609,7 +611,7 @@
 <div class="wrap">
   <header class="board-head">
     <div class="kicker">IMOUTOID <b>//</b> INFORMAL ARCHIVE <b>//</b> LINKS</div>
-    <h1 class="logo"><span class="glitch" data-text="LINKS">LINKS</span> <span class="sep">//</span> <span class="jp">相互リンク</span></h1>
+    <h1 class="logo" aria-label="LINKS // 相互リンク"><span class="glitch" data-text="LINKS">LINKS</span> <span class="sep">//</span> <span class="jp">相互リンク</span></h1>
     <div class="logo-sub">─ 相互リンク・関連サイトへの入口 ─</div>
     <p class="lead">
       imoutoid 非公式アーカイブ（<a href="https://www.imoutoid.net/" target="_blank" rel="noopener">www.imoutoid.net</a>）のリンクページです。<br>
