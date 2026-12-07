@@ -21,6 +21,7 @@
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get('w') || '390', 10);
   var f = document.getElementById('f');
+  f.src = './index.html?v=' + Date.now();
   f.style.width = w + 'px';
   f.style.height = '900px';
   document.getElementById('label').textContent = 'PREVIEW ' + w + 'px  (iframe)';
