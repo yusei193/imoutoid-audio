@@ -1,8 +1,57 @@
 {
-  "updated_at": "2026-12-07T15:53:27+09:00",
+  "updated_at": "2026-12-07T16:10:27+09:00",
   "site": {
     "name": "imoutoid informal archive",
-    "url": "https://www.imoutoid.net/"
+    "url": "https://www.imoutoid.net/",
+    "bannerUrl": "https://yusei193.github.io/imoutoid-audio/links/banner.png",
+    "miniBannerUrl": "https://yusei193.github.io/imoutoid-audio/links/banner88.png",
+    "description": "故人ミュージシャン imoutoid の音源・記録を集めた非公式アーカイブ",
+    "contactUrl": "https://www.imoutoid.net/contact",
+    "xUrl": "https://x.com/imoutoid_arc"
   },
-  "items": []
+  "mutualLinks": [],
+  "relatedLinks": [
+    {
+      "name": "Maltine Records",
+      "url": "http://maltinerecords.cs8.biz/",
+      "tag": "NETLABEL",
+      "description": "2007年『ADEPRESSIVE CANNOT GOTO THECEREMONY』をリリースしたネットレーベル。公式サイト。"
+    },
+    {
+      "name": "[MARU-014] ADEPRESSIVE CANNOT GOTO THECEREMONY",
+      "url": "http://maltinerecords.cs8.biz/14.html",
+      "tag": "RELEASE",
+      "description": "imoutoid のリリースページ（2007.10.24 / 3曲入りEP）。トラックリストと解説。"
+    },
+    {
+      "name": "imoutoid's websitoid",
+      "url": "http://blog.livedoor.jp/imoutoid/",
+      "tag": "BLOG",
+      "description": "本人が運営していた旧ブログ。当時の記録がそのまま残っています。"
+    },
+    {
+      "name": "imoutoid oto",
+      "url": "https://www.youtube.com/@imoutoidoto",
+      "tag": "YOUTUBE",
+      "description": "遺族が運営する公式YouTubeチャンネル。音源がアップロードされています。"
+    },
+    {
+      "name": "@imoutoid_arc",
+      "url": "https://x.com/imoutoid_arc",
+      "tag": "SNS",
+      "description": "当アーカイブのXアカウント。更新情報と日々のポスト（Blogページの元）。"
+    },
+    {
+      "name": "imoutoid - Wikipedia",
+      "url": "https://ja.wikipedia.org/wiki/Imoutoid",
+      "tag": "WIKI",
+      "description": "経歴・作品・ディスコグラフィのまとめ。年表や名義の確認に。"
+    },
+    {
+      "name": "imoutoid不完全トラック集",
+      "url": "http://www.jarchive.org/text/toidtrax.html",
+      "tag": "DATABASE",
+      "description": "2011年に公開された楽曲リスト。4〜5歳頃の即興から各名義まで、音源の手がかりになります。"
+    }
+  ]
 }

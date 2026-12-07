@@ -1,40 +1,85 @@
 # links/
 
-`https://yusei193.github.io/imoutoid-audio/links/` → Googleサイト「Links」ページに埋め込み。
+`https://yusei193.github.io/imoutoid-audio/links/` → Googleサイト「Links」ページに「ページ全体の埋め込み」で配置。
 
 ## ファイル
 - `index.html` … リンクページ本体（ダーク/サイバー配色・BBSと同一デザインシステム）
-- `links.json` … 相互リンク一覧。ここに1件足すだけでカードが並ぶ
+- `links.json` … 管理用データ（サイト情報・相互リンク・関連リンク）。ページはここから描画する
 - `banner.png` … 200×40 表示用バナー（実寸 600×120px・透過PNG）
 - `banner88.png` … 88×31 表示用ミニバナー（実寸 264×93px・透過PNG）
 
-## 相互リンクを追加する
-`links.json` の `items` 配列に1件追加してコミットするだけ。
+## データ構造（links.json / GAS 共通）
 
 ```json
 {
-  "updated_at": "2026-12-07T15:53:27+09:00",
-  "site": { "name": "imoutoid informal archive", "url": "https://www.imoutoid.net/" },
-  "items": [
+  "updated_at": "2026-12-07T16:10:27+09:00",
+  "site": {
+    "name": "imoutoid informal archive",
+    "url": "https://www.imoutoid.net/",
+    "bannerUrl": "https://…/links/banner.png",
+    "miniBannerUrl": "https://…/links/banner88.png",
+    "description": "故人ミュージシャン imoutoid の音源・記録を集めた非公式アーカイブ",
+    "contactUrl": "https://www.imoutoid.net/contact",
+    "xUrl": "https://x.com/imoutoid_arc"
+  },
+  "mutualLinks": [
     {
       "name": "サイト名",
       "url": "https://example.com/",
-      "description": "一言紹介（任意）",
-      "tag": "BLOG",
-      "banner": "./banners/example.png"
+      "bannerUrl": "https://example.com/banner.png",
+      "description": "一言紹介",
+      "tag": "BLOG"
     }
+  ],
+  "relatedLinks": [
+    { "name": "サイト名", "url": "https://example.com/", "description": "紹介", "tag": "SITE", "bannerUrl": "" }
   ]
 }
 ```
 
-- `name` … カードの見出し（省略時はホスト名）
-- `url` … 必須。`http(s)://` 以外は無視される
-- `description` … 任意の紹介文
-- `tag` … カード左上のラベル（省略時 `SITE`）
-- `host` … 表示用ホスト名（省略時はURLから自動）
-- `banner` … 相手サイトのバナー画像パス（200×40 想定・任意）
-- `updated_at` … 更新日。ステータスバーの LAST UPDATE に表示
+- `site.name` / `site.url` / `site.bannerUrl` / `site.description`
+  → LINK TO US のサイト名・URL・バナー・紹介文と、コピペ用HTMLタグ（URL／バナー付き／テキスト）を自動生成する。
+- `site.bannerUrl` を変えるだけでバナーが差し替わる（サイズは読み込み時に実測し、表示幅200pxに合わせた `width` / `height` をタグに入れる）。
+- `site.miniBannerUrl` は任意。空ならミニバナー欄ごと非表示。
+- `site.contactUrl` / `site.xUrl` は「相互リンク募集中」カードのボタンに使う（任意・省略可）。
+- `mutualLinks` … 相互リンク。1件足すだけでカードが増える。`bannerUrl` があればカードにバナーを表示。
+- `relatedLinks` … 関連サイト・資料。`tag` はカード左上のラベル、`host` 省略時はURLから自動。
+- `updated_at` … ステータスバーの LAST UPDATE に表示。
 
-## バナーを差し替える
-正式版ができたら `banner.png`（600×120px）と `banner88.png`（264×93px）を同じファイル名で置き換えるだけ。
-HTMLタグのURLは変わらないので、既にリンクしてくれているサイトにもそのまま反映される。
+### バナー画像の置き場所
+`bannerUrl` は絶対URLで指定する（コピペ用タグにそのまま入るため）。
+自分たちで画像を置く場合は `links/banner.png` を同じファイル名で差し替えれば、URLは変わらない。
+
+## データの取得元（GAS 接続）
+
+`links/index.html` の先頭付近:
+
+```js
+var GAS_ENDPOINT = ''; // 例: 'https://script.google.com/macros/s/AKfy…/exec'
+```
+
+- **空のとき** … `./links.json` を読む（現在の状態）。
+- **設定したとき** … `?mode=get&_=<timestamp>` をGETし、返った JSON を表示する。失敗時は `links.json` にフォールバックし、それも失敗したら `index.html` 内の `DATA_DEFAULT` で表示（ステータスが `DEFAULT DATA` になる）。
+
+### GAS 側のAPI契約（管理ミニアプリ用）
+
+GET `{GAS_ENDPOINT}?mode=get`
+```json
+{ "ok": true, "data": { "updated_at": "...", "site": {...}, "mutualLinks": [...], "relatedLinks": [...] } }
+```
+（`data` で包まず、上のオブジェクトをそのまま返しても動く）
+
+GET を CORS で読めない環境のために、`callback=` パラメータ付きのJSONP要求もフォールバックで投げる（実装する場合は `callback(JSON)` を返す。不要なら無視されて `links.json` に落ちる）。
+
+POST `{GAS_ENDPOINT}`（`Content-Type: text/plain` のJSON本文。Apps Script の doPost はこれで受ける）
+```json
+{ "action": "saveSite", "site": { "name": "...", "url": "...", "bannerUrl": "...", "description": "..." } }
+{ "action": "addMutual", "item": { "name": "...", "url": "...", "bannerUrl": "", "description": "", "tag": "" } }
+{ "action": "updateMutual", "index": 0, "item": { ... } }
+{ "action": "deleteMutual", "index": 0 }
+```
+または一括で:
+```json
+{ "action": "save", "site": {...}, "mutualLinks": [...], "relatedLinks": [...] }
+```
+応答は `{ "ok": true, "updated_at": "..." }` を返す。反映後、ページを再読み込みすると最新が出る。
