@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Links | imoutoid informal archive</title>
+<meta name="description" content="imoutoid informal archive（www.imoutoid.net）の相互リンク・関連サイト案内。バナー素材とリンク用HTMLタグ、相互リンク募集中のご案内。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050508'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%2300ffff' stroke-width='1.5'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' font-weight='bold' fill='%23ff2bd6' text-anchor='middle'%3Ei%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050508;
+    --panel: #0a0a12;
+    --panel2: #0d0d17;
+    --line: #23233a;
+    --cyan: #00ffff;
+    --magenta: #ff2bd6;
+    --silver: #cfcfdc;
+    --dim: #7a7a92;
+    --ok: #6bff9e;
+    --err: #ff5c7a;
+  }
+  * { box-sizing: border-box; }
+  html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #000;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Googleサイトの埋め込み（scrolling="no"）でも枠内を縦スクロールできるよう body をスクロール領域にする */
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(0,255,255,0.07), transparent 60%),
+      radial-gradient(900px 500px at 90% 110%, rgba(255,43,214,0.06), transparent 60%),
+      var(--bg);
+    color: var(--silver);
+    font-family: 'DotGothic16', 'MS PGothic', 'Hiragino Kaku Gothic ProN', monospace;
+    font-size: 14px;
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+  }
+  /* 走査線 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.028) 0px,
+      rgba(255,255,255,0.028) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    mix-blend-mode: screen;
+  }
+  a { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(0,255,255,0.35); }
+  a:hover { color: #b8ffff; border-bottom-color: #b8ffff; }
+  ::selection { background: rgba(255,43,214,0.35); color: #fff; }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 18px 12px 34px;
+  }
+
+  /* ---------- header ---------- */
+  header.board-head {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(0,255,255,0.05), rgba(0,0,0,0.2) 60%);
+    padding: 14px 14px 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.board-head::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--magenta), transparent);
+    opacity: 0.75;
+  }
+  .kicker {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    color: var(--dim);
+    margin-bottom: 10px;
+  }
+  .kicker b { color: var(--magenta); font-weight: 400; }
+  h1.logo {
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: 400;
+    font-size: clamp(20px, 5.6vw, 34px);
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(0,255,255,0.55), 0 0 26px rgba(0,255,255,0.22);
+  }
+  h1.logo .sep { color: var(--magenta); text-shadow: 0 0 12px rgba(255,43,214,0.6); }
+  h1.logo .jp {
+    font-family: 'DotGothic16', monospace;
+    font-size: 0.58em;
+    letter-spacing: 0.06em;
+    color: var(--magenta);
+    text-shadow: 0 0 12px rgba(255,43,214,0.5);
+    vertical-align: 0.18em;
+  }
+  /* RGBグリッチ（見出しのみ・控えめ） */
+  .glitch { position: relative; display: inline-block; }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+  .glitch::before {
+    color: var(--magenta);
+    clip-path: inset(0 0 62% 0);
+    transform: translate(-2px, -1px);
+    animation: glitchA 6.5s steps(1, end) infinite;
+  }
+  .glitch::after {
+    color: var(--cyan);
+    clip-path: inset(58% 0 0 0);
+    transform: translate(2px, 1px);
+    animation: glitchB 8s steps(1, end) infinite;
+  }
+  @keyframes glitchA {
+    0%, 86%, 100% { transform: translate(-2px, -1px); opacity: 0.5; }
+    87% { transform: translate(-5px, 0); opacity: 0.85; }
+    89% { transform: translate(1px, 0); opacity: 0.35; }
+    91% { transform: translate(-3px, -1px); opacity: 0.6; }
+  }
+  @keyframes glitchB {
+    0%, 78%, 100% { transform: translate(2px, 1px); opacity: 0.45; }
+    79% { transform: translate(5px, 0); opacity: 0.8; }
+    81% { transform: translate(-1px, 0); opacity: 0.3; }
+    83% { transform: translate(3px, 1px); opacity: 0.55; }
+  }
+  .logo-sub {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--cyan);
+    letter-spacing: 0.12em;
+    opacity: 0.9;
+  }
+  .lead {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: #b9b9cc;
+    border-left: 2px solid rgba(255,43,214,0.6);
+    padding-left: 10px;
+    line-height: 1.7;
+  }
+  .lead a { border-bottom: 1px solid rgba(0,255,255,0.25); }
+  .statusbar {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.08em;
+  }
+  .statusbar .dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    margin-right: 6px;
+    background: var(--ok);
+    box-shadow: 0 0 8px var(--ok);
+    animation: blinkDot 2.4s steps(1, end) infinite;
+    vertical-align: middle;
+  }
+  @keyframes blinkDot { 0%,70% { opacity: 1; } 71%,100% { opacity: 0.25; } }
+  .statusbar .val { color: var(--silver); }
+  .statusbar .live { color: var(--cyan); }
+
+  /* ---------- panel ---------- */
+  .panel {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    position: relative;
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(90deg, rgba(0,255,255,0.07), transparent 70%);
+  }
+  .panel-head h2 {
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-head h2::before {
+    content: "";
+    width: 3px;
+    height: 12px;
+    background: var(--magenta);
+    box-shadow: 0 0 8px rgba(255,43,214,0.7);
+  }
+  .panel-head h2 small {
+    font-family: 'DotGothic16', monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--dim);
+  }
+  .panel-head .meta { font-size: 11px; color: var(--dim); white-space: nowrap; }
+
+  .panel-body { padding: 14px 12px 16px; }
+
+  /* ---------- LINK TO US ---------- */
+  .linkto {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .banner-stage {
+    border: 1px dashed var(--line);
+    background:
+      linear-gradient(45deg, rgba(255,255,255,0.022) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.022) 75%) 0 0 / 12px 12px,
+      linear-gradient(45deg, rgba(255,255,255,0.022) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.022) 75%) 6px 6px / 12px 12px,
+      #07070d;
+    padding: 20px 12px 14px;
+    text-align: center;
+  }
+  .banner-stage img {
+    display: block;
+    width: 200px;
+    height: 40px;
+    margin: 0 auto;
+    border: 0;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.10), 0 8px 26px rgba(0,255,255,0.14);
+  }
+  .banner-caption {
+    margin-top: 12px;
+    font-size: 10px;
+    color: #5c5c73;
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+  }
+  .banner-caption b { color: var(--dim); font-weight: 400; }
+  .spec { margin: 0; }
+  .spec .row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--line);
+    font-size: 12.5px;
+    align-items: baseline;
+  }
+  .spec .row:first-child { padding-top: 0; }
+  .spec dt { color: var(--dim); font-size: 11px; letter-spacing: 0.1em; }
+  .spec dd { margin: 0; color: #dcdce8; overflow-wrap: anywhere; min-width: 0; }
+  .spec dd .en { font-family: 'Press Start 2P', monospace; font-size: 9px; color: #fff; letter-spacing: 0; }
+  .note {
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    color: #8f8fa8;
+    line-height: 1.85;
+    border-left: 2px solid var(--line);
+    padding-left: 9px;
+  }
+  .note b { color: var(--magenta); font-weight: 400; }
+  .note em { font-style: normal; color: var(--dim); }
+
+  /* copy rows */
+  .copyfield { margin-top: 14px; }
+  .copyfield + .copyfield { margin-top: 12px; }
+  .copyfield .cflabel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+  .cflabel .t {
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+  .cflabel .t b { color: var(--cyan); font-weight: 400; }
+  .codebox {
+    position: relative;
+    background: #07070d;
+    border: 1px solid var(--line);
+    padding: 9px 44px 9px 10px;
+  }
+  .codebox:focus-within { border-color: rgba(0,255,255,0.5); }
+  .codebox code {
+    display: block;
+    font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: #a9e9e9;
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    user-select: all;
+    -webkit-user-select: all;
+  }
+  .codebox.one-line code { color: #d8d8e6; }
+  button.copy {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7.5px;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    background: rgba(0,255,255,0.06);
+    border: 1px solid rgba(0,255,255,0.32);
+    padding: 6px 7px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  button.copy:hover { background: rgba(0,255,255,0.16); border-color: var(--cyan); }
+  button.copy:active { transform: translateY(1px); }
+  button.copy.done {
+    color: #001b1b;
+    background: var(--ok);
+    border-color: var(--ok);
+    box-shadow: 0 0 14px rgba(107,255,158,0.4);
+  }
+  .mini-banner-row {
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .mini-banner-row img {
+    display: block;
+    width: 88px;
+    height: 31px;
+    border: 0;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.10);
+  }
+  .mini-banner-row .txt { font-size: 11px; color: #7f7f98; line-height: 1.7; flex: 1 1 200px; min-width: 0; }
+  .mini-banner-row .txt b { color: var(--dim); font-weight: 400; }
+
+  /* ---------- cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+    gap: 10px;
+  }
+  .lcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    padding: 12px 13px 13px;
+    color: var(--silver);
+    border-bottom: 1px solid var(--line);
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s, background 0.18s;
+    min-width: 0;
+  }
+  a.lcard:hover {
+    border-color: rgba(0,255,255,0.55);
+    box-shadow: 0 0 0 1px rgba(0,255,255,0.12), 0 8px 26px rgba(0,255,255,0.08);
+    transform: translateY(-2px);
+    background: #0f0f1b;
+    color: var(--silver);
+  }
+  .lcard .ctop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #5f5f77;
+  }
+  .lcard .tag {
+    color: var(--cyan);
+    border: 1px solid rgba(0,255,255,0.32);
+    background: rgba(0,255,255,0.05);
+    padding: 0 5px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .lcard .tag.mag { color: var(--magenta); border-color: rgba(255,43,214,0.36); background: rgba(255,43,214,0.06); }
+  .lcard .host {
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 10px;
+    color: #55556b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .lcard .cname {
+    font-size: 14px;
+    color: #fff;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 8px rgba(255,255,255,0.10);
+  }
+  a.lcard:hover .cname { color: #b8ffff; }
+  .lcard .cdesc {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: #9a9ab2;
+    overflow-wrap: anywhere;
+  }
+  .lcard .cban {
+    margin: 1px 0 2px;
+    align-self: flex-start;
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: 40px;
+    object-fit: contain;
+    border: 0;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+    background: #07070d;
+  }
+  .lcard .go {
+    position: absolute;
+    right: 11px;
+    bottom: 9px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: #4c4c63;
+  }
+  a.lcard:hover .go { color: var(--magenta); }
+
+  /* 募集中カード */
+  .lcard.recruit {
+    border: 1px dashed rgba(255,43,214,0.45);
+    background:
+      linear-gradient(180deg, rgba(255,43,214,0.06), rgba(255,43,214,0.015)),
+      var(--panel2);
+    justify-content: flex-start;
+    padding-bottom: 14px;
+  }
+  .lcard.recruit::after {
+    content: "";
+    position: absolute;
+    right: 10px; top: 10px;
+    width: 6px; height: 6px;
+    background: var(--magenta);
+    box-shadow: 0 0 10px var(--magenta);
+    animation: blinkDot 1.8s steps(1, end) infinite;
+  }
+  .lcard.recruit .cname { color: #ffd6f6; }
+  .lcard.recruit .ctop .tag { color: var(--magenta); border-color: rgba(255,43,214,0.4); background: rgba(255,43,214,0.08); }
+  .lcard.recruit .cdesc { color: #c3b6c9; }
+  .lcard .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 3px;
+  }
+  .lcard .actions a {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    color: var(--silver);
+    background: #0a0a12;
+    border-bottom: 1px solid var(--line);
+  }
+  .lcard .actions a:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(0,255,255,0.06);
+  }
+  .lcard .actions a.mag:hover { border-color: var(--magenta); color: var(--magenta); background: rgba(255,43,214,0.07); }
+
+  .gridstate {
+    grid-column: 1 / -1;
+    padding: 4px 0 10px;
+    font-size: 11.5px;
+    color: #5f5f77;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- archive index ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips a {
+    font-size: 11.5px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    background: #07070d;
+    color: #b9b9cc;
+    border-bottom: 1px solid var(--line);
+    letter-spacing: 0.04em;
+  }
+  .chips a:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(0,255,255,0.05); }
+  .chips a .n { color: #4c4c63; font-family: 'Press Start 2P', monospace; font-size: 8px; margin-right: 6px; }
+
+  /* ---------- footer ---------- */
+  .board-foot {
+    margin-top: 14px;
+    font-size: 10px;
+    color: #4f4f66;
+    text-align: center;
+    letter-spacing: 0.08em;
+    line-height: 1.9;
+  }
+  .board-foot .upd { color: #6b6b85; }
+
+  /* ---------- toast ---------- */
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%) translateY(20px);
+    max-width: calc(100vw - 32px);
+    padding: 9px 16px;
+    font-size: 12px;
+    background: #08111a;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 18px rgba(0,255,255,0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 50;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast.err { border-color: var(--err); color: var(--err); box-shadow: 0 0 18px rgba(255,92,122,0.25); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 640px) {
+    .linkto { grid-template-columns: 1fr; gap: 12px; }
+    .banner-stage { padding: 16px 10px 12px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 13px; }
+    .wrap { padding: 12px 8px 28px; }
+    header.board-head { padding: 12px 10px 10px; }
+    h1.logo { font-size: clamp(17px, 6.4vw, 26px); }
+    .logo-sub { font-size: 11px; }
+    .lead { font-size: 12px; }
+    .kicker { font-size: 7px; letter-spacing: 0.08em; }
+    .statusbar { font-size: 10px; gap: 4px 10px; }
+    .panel-head { padding: 7px 9px; flex-wrap: wrap; }
+    .panel-head h2 { font-size: 9px; gap: 6px; }
+    .panel-head h2 small { font-size: 10px; }
+    .panel-body { padding: 11px 9px 13px; }
+    .cards { grid-template-columns: 1fr; }
+    .spec .row { grid-template-columns: 80px 1fr; font-size: 12px; }
+    .codebox { padding: 8px 40px 8px 8px; }
+    .codebox code { font-size: 10.5px; }
+    button.copy { font-size: 7px; padding: 5px 6px; }
+    .lcard .cban { width: 100%; max-width: 200px; }
+  }
+  @media (max-width: 340px) {
+    h1.logo { font-size: 15px; }
+    .codebox code { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  /* ===== 埋め込み表示（Googleサイトの枠内など）===== */
+  html.embedded .wrap { padding: 8px 8px 18px; }
+  html.embedded h1.logo { font-size: clamp(15px, 4.6vw, 24px); }
+  html.embedded .logo-sub { margin-top: 6px; font-size: 11px; }
+  html.embedded header.board-head { padding: 10px 10px 8px; }
+  html.embedded .kicker { display: none; }
+  html.embedded .lead { font-size: 12px; margin-top: 8px; }
+  html.embedded .statusbar { margin-top: 8px; }
+  html.embedded .panel { margin-top: 10px; }
+  @media (max-width: 560px) {
+    html.embedded .wrap { padding: 6px 6px 16px; }
+    html.embedded .panel-head { padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="board-head">
+    <div class="kicker">IMOUTOID <b>//</b> INFORMAL ARCHIVE <b>//</b> LINKS</div>
+    <h1 class="logo"><span class="glitch" data-text="LINKS">LINKS</span> <span class="sep">//</span> <span class="jp">相互リンク</span></h1>
+    <div class="logo-sub">─ 相互リンク・関連サイトへの入口 ─</div>
+    <p class="lead">
+      imoutoid 非公式アーカイブ（<a href="https://www.imoutoid.net/" target="_blank" rel="noopener">www.imoutoid.net</a>）のリンクページです。<br>
+      当サイトへのリンク用バナーとHTMLタグを置いています。直リンク・画像を持ち帰っての設置、どちらもどうぞ。相互リンクも募集中です。
+    </p>
+    <div class="statusbar">
+      <span><span class="dot"></span>MUTUAL <span class="val" id="statCount">--</span> SITES</span>
+      <span>BANNER <span class="val">200×40</span></span>
+      <span>LAST UPDATE <span class="val" id="statUpdated">--</span></span>
+      <span class="live" id="statState">ONLINE</span>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="linkToUsTitle">
+    <div class="panel-head">
+      <h2 id="linkToUsTitle">LINK TO US <small>／ 当サイトへのリンク</small></h2>
+      <span class="meta">FREE / NO PERMISSION NEEDED</span>
+    </div>
+    <div class="panel-body">
+      <div class="linkto">
+        <div class="banner-stage">
+          <img src="./banner.png" alt="imoutoid informal archive バナー（www.imoutoid.net）" width="200" height="40">
+          <div class="banner-caption">
+            <b>表示例（200×40）</b><br>
+            実寸データは 600×120px<br>
+            <a href="./banner.png" target="_blank" rel="noopener" style="font-size:10px;">banner.png を開く ↗</a>
+          </div>
+        </div>
+        <div>
+          <dl class="spec">
+            <div class="row">
+              <dt>SITE NAME</dt>
+              <dd><span class="en">imoutoid informal archive</span></dd>
+            </div>
+            <div class="row">
+              <dt>URL</dt>
+              <dd><a href="https://www.imoutoid.net/" target="_blank" rel="noopener">https://www.imoutoid.net/</a></dd>
+            </div>
+            <div class="row">
+              <dt>BANNER</dt>
+              <dd>200×40px 表示用（実寸 600×120px / 透過PNG）</dd>
+            </div>
+            <div class="row">
+              <dt>ABOUT</dt>
+              <dd>故人ミュージシャン imoutoid の音源・記録を集めた非公式アーカイブ</dd>
+            </div>
+          </dl>
+          <p class="note">
+            <b>※現在仮バナー（正式版制作中）</b>です。差し替えやすい構成にしてあるので、正式版ができたら同じファイル名 <em>links/banner.png</em> を置き換えるだけで全ページに反映されます。<br>
+            直リンク・持ち帰り（保存して自サイトへ設置）どちらもOK。連絡は任意です。
+          </p>
+        </div>
+      </div>
+
+      <div class="copyfield">
+        <div class="cflabel">
+          <span class="t">SITE URL <b>／ サイトのURL</b></span>
+        </div>
+        <div class="codebox one-line" data-copy="url">
+          <code id="codeUrl">https://www.imoutoid.net/</code>
+          <button class="copy" type="button" data-copy-target="url" aria-label="サイトURLをコピー">COPY</button>
+        </div>
+      </div>
+
+      <div class="copyfield">
+        <div class="cflabel">
+          <span class="t">BANNER HTML <b>／ バナー付きリンクタグ（200×40）</b></span>
+        </div>
+        <div class="codebox" data-copy="banner">
+          <code id="codeBanner"></code>
+          <button class="copy" type="button" data-copy-target="banner" aria-label="バナー付きHTMLタグをコピー">COPY</button>
+        </div>
+      </div>
+
+      <div class="copyfield">
+        <div class="cflabel">
+          <span class="t">TEXT LINK HTML <b>／ バナーなしのテキストリンク</b></span>
+        </div>
+        <div class="codebox" data-copy="text">
+          <code id="codeText"></code>
+          <button class="copy" type="button" data-copy-target="text" aria-label="テキストリンクのHTMLタグをコピー">COPY</button>
+        </div>
+      </div>
+
+      <div class="mini-banner-row">
+        <img src="./banner88.png" alt="imoutoid informal archive ミニバナー 88×31" width="88" height="31">
+        <div class="txt">
+          <b>ミニバナー 88×31</b>（実寸 264×93px）も用意しています。2000年代のリンク集サイズで並べたいときに。<br>
+          <a href="./banner88.png" target="_blank" rel="noopener">banner88.png を開く ↗</a>
+        </div>
+        <button class="copy" type="button" data-copy-target="mini" style="position:static;" aria-label="ミニバナーのHTMLタグをコピー">COPY HTML</button>
+      </div>
+      <div class="codebox" data-copy="mini" style="margin-top:9px;">
+        <code id="codeMini"></code>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="mutualTitle">
+    <div class="panel-head">
+      <h2 id="mutualTitle">MUTUAL LINKS <small>／ 相互リンク</small></h2>
+      <span class="meta" id="mutualMeta">-- sites</span>
+    </div>
+    <div class="panel-body">
+      <div class="cards" id="mutualGrid">
+        <div class="gridstate" id="gridState">リンク一覧を読み込み中…</div>
+        <div class="lcard recruit">
+          <div class="ctop">
+            <span class="tag">RECRUITING</span>
+            <span class="host">imoutoid.net</span>
+          </div>
+          <div class="cname">現在、相互リンク募集中です</div>
+          <p class="cdesc">
+            imoutoid や音楽アーカイブ、同世代の個人サイト・ネットレーベル・ブログなど、相互リンクを募集しています。リンクの大きさやジャンルは問いません。<br>
+            下のX、または Contact ページからお気軽にご連絡ください。
+          </p>
+          <div class="actions">
+            <a class="mag" href="https://x.com/imoutoid_arc" target="_blank" rel="noopener">X @imoutoid_arc</a>
+            <a href="https://www.imoutoid.net/contact" target="_blank" rel="noopener">Contact</a>
+          </div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px;">
+        この一覧は <em>links/links.json</em> から読み込んでいます。サイトが増えたら、JSONに1件追加するだけでカードが並びます。
+      </p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="relatedTitle">
+    <div class="panel-head">
+      <h2 id="relatedTitle">RELATED / OFFICIAL <small>／ 関連サイト・資料</small></h2>
+      <span class="meta">EXTERNAL</span>
+    </div>
+    <div class="panel-body">
+      <div class="cards">
+        <a class="lcard" href="http://maltinerecords.cs8.biz/" target="_blank" rel="noopener">
+          <div class="ctop"><span class="tag">NETLABEL</span><span class="host">maltinerecords.cs8.biz</span></div>
+          <div class="cname">Maltine Records</div>
+          <p class="cdesc">2007年『ADEPRESSIVE CANNOT GOTO THECEREMONY』をリリースしたネットレーベル。公式サイト。</p>
+          <span class="go">↗</span>
+        </a>
+        <a class="lcard" href="http://maltinerecords.cs8.biz/14.html" target="_blank" rel="noopener">
+          <div class="ctop"><span class="tag">RELEASE</span><span class="host">maltinerecords.cs8.biz/14.html</span></div>
+          <div class="cname">[MARU-014] ADEPRESSIVE CANNOT GOTO THECEREMONY</div>
+          <p class="cdesc">imoutoid のリリースページ（2007.10.24 / 3曲入りEP）。トラックリストと解説。</p>
+          <span class="go">↗</span>
+        </a>
+        <a class="lcard" href="http://blog.livedoor.jp/imoutoid/" target="_blank" rel="noopener">
+          <div class="ctop"><span class="tag">BLOG</span><span class="host">blog.livedoor.jp/imoutoid</span></div>
+          <div class="cname">imoutoid's websitoid</div>
+          <p class="cdesc">本人が運営していた旧ブログ。当時の記録がそのまま残っています。</p>
+          <span class="go">↗</span>
+        </a>
+        <a class="lcard" href="https://www.youtube.com/@imoutoidoto" target="_blank" rel="noopener">
+          <div class="ctop"><span class="tag">YOUTUBE</span><span class="host">youtube.com/@imoutoidoto</span></div>
+          <div class="cname">imoutoid oto</div>
+          <p class="cdesc">遺族が運営する公式YouTubeチャンネル。音源がアップロードされています。</p>
+          <span class="go">↗</span>
+        </a>
+        <a class="lcard" href="https://x.com/imoutoid_arc" target="_blank" rel="noopener">
+          <div class="ctop"><span class="tag">SNS</span><span class="host">x.com/imoutoid_arc</span></div>
+          <div class="cname">@imoutoid_arc</div>
+          <p class="cdesc">当アーカイブのXアカウント。更新情報と日々のポスト（Blogページの元）。</p>
+          <span class="go">↗</span>
+        </a>
+        <a class="lcard" href="https://ja.wikipedia.org/wiki/Imoutoid" target="_blank" rel="noopener">
+          <div class="ctop"><span class="tag mag">WIKI</span><span class="host">ja.wikipedia.org</span></div>
+          <div class="cname">imoutoid - Wikipedia</div>
+          <p class="cdesc">経歴・作品・ディスコグラフィのまとめ。年表や名義の確認に。</p>
+          <span class="go">↗</span>
+        </a>
+        <a class="lcard" href="http://www.jarchive.org/text/toidtrax.html" target="_blank" rel="noopener">
+          <div class="ctop"><span class="tag mag">DATABASE</span><span class="host">jarchive.org</span></div>
+          <div class="cname">imoutoid不完全トラック集</div>
+          <p class="cdesc">2011年に公開された楽曲リスト。4〜5歳頃の即興から各名義まで、音源の手がかりになります。</p>
+          <span class="go">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="indexTitle">
+    <div class="panel-head">
+      <h2 id="indexTitle">ARCHIVE INDEX <small>／ サイト内</small></h2>
+      <span class="meta">www.imoutoid.net</span>
+    </div>
+    <div class="panel-body">
+      <div class="chips">
+        <a href="https://www.imoutoid.net/top"><span class="n">01</span>Top</a>
+        <a href="https://www.imoutoid.net/%E9%9F%B3%E6%BA%901"><span class="n">02</span>音源1</a>
+        <a href="https://www.imoutoid.net/%E9%9F%B3%E6%BA%902"><span class="n">03</span>音源2</a>
+        <a href="https://www.imoutoid.net/history"><span class="n">04</span>History</a>
+        <a href="https://www.imoutoid.net/photo"><span class="n">05</span>Photo</a>
+        <a href="https://www.imoutoid.net/musicplayer"><span class="n">06</span>Musicplayer</a>
+        <a href="https://www.imoutoid.net/net-radio"><span class="n">07</span>Net Radio</a>
+        <a href="https://www.imoutoid.net/bbs"><span class="n">08</span>BBS</a>
+        <a href="https://www.imoutoid.net/blog"><span class="n">09</span>Blog</a>
+        <a href="https://www.imoutoid.net/nico-player"><span class="n">10</span>Nico Player</a>
+        <a href="https://www.imoutoid.net/intro-quiz"><span class="n">11</span>Intro Quiz</a>
+        <a href="https://www.imoutoid.net/contact"><span class="n">12</span>Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="board-foot">
+    imoutoid informal archive / LINKS<br>
+    BANNER FREE ・ NO PERMISSION NEEDED ・ <span class="upd" id="footUpdated">--</span>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== 埋め込み判定（Googleサイトの枠内では少し詰めて表示） ===== */
+  var inEmbed = false;
+  try { inEmbed = window.self !== window.top; } catch (e) { inEmbed = true; }
+  if (inEmbed) document.documentElement.classList.add('embedded');
+
+  var SITE = 'https://www.imoutoid.net/';
+  var BANNER_PNG = 'https://yusei193.github.io/imoutoid-audio/links/banner.png';
+  var BANNER88_PNG = 'https://yusei193.github.io/imoutoid-audio/links/banner88.png';
+
+  var SNIPPETS = {
+    url: SITE,
+    banner: '<a href="' + SITE + '" target="_blank" rel="noopener"><img src="' + BANNER_PNG +
+      '" alt="imoutoid informal archive" width="200" height="40" style="border:0;"></a>',
+    text: '<a href="' + SITE + '" target="_blank" rel="noopener">imoutoid informal archive</a>',
+    mini: '<a href="' + SITE + '" target="_blank" rel="noopener"><img src="' + BANNER88_PNG +
+      '" alt="imoutoid informal archive" width="88" height="31" style="border:0;"></a>'
+  };
+
+  var el = {
+    toast: document.getElementById('toast'),
+    statCount: document.getElementById('statCount'),
+    statUpdated: document.getElementById('statUpdated'),
+    footUpdated: document.getElementById('footUpdated'),
+    mutualMeta: document.getElementById('mutualMeta'),
+    mutualGrid: document.getElementById('mutualGrid'),
+    gridState: document.getElementById('gridState')
+  };
+
+  function toast(msg, isErr) {
+    el.toast.textContent = msg;
+    el.toast.className = isErr ? 'show err' : 'show';
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.toast.className = ''; }, 3000);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* ===== コード欄の流し込み ===== */
+  var codeEls = {
+    url: document.getElementById('codeUrl'),
+    banner: document.getElementById('codeBanner'),
+    text: document.getElementById('codeText'),
+    mini: document.getElementById('codeMini')
+  };
+  Object.keys(codeEls).forEach(function (k) {
+    if (codeEls[k]) codeEls[k].textContent = SNIPPETS[k];
+  });
+
+  /* ===== コピー ===== */
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text, btn) {
+    function done() {
+      if (btn) {
+        btn.classList.add('done');
+        var prev = btn.textContent;
+        btn.textContent = 'COPIED';
+        setTimeout(function () {
+          btn.classList.remove('done');
+          btn.textContent = /^COPY HTML$/i.test(prev) ? 'COPY HTML' : 'COPY';
+        }, 1600);
+      }
+      toast('コピーしました');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        if (fallbackCopy(text)) done();
+        else toast('自動コピーできませんでした。枠内の文字を選択してコピーしてください', true);
+      });
+    } else {
+      if (fallbackCopy(text)) done();
+      else toast('自動コピーできませんでした。枠内の文字を選択してコピーしてください', true);
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('button.copy') : null;
+    if (!btn) return;
+    var key = btn.getAttribute('data-copy-target');
+    if (!key || !SNIPPETS[key]) return;
+    copyText(SNIPPETS[key], btn);
+  });
+
+  /* ===== 日付 ===== */
+  function fmtDay(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '--';
+    var p = function (n) { return n < 10 ? '0' + n : String(n); };
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+  }
+
+  /* ===== 相互リンクカード ===== */
+  function hostOf(url) {
+    try { return new URL(url).host.replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+
+  function makeCard(item) {
+    var a = document.createElement('a');
+    a.className = 'lcard';
+    a.href = item.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+
+    if (item.banner) {
+      var img = document.createElement('img');
+      img.className = 'cban';
+      img.src = item.banner;
+      img.alt = (item.name || '') + ' バナー';
+      img.width = 200;
+      img.height = 40;
+      img.loading = 'lazy';
+      a.appendChild(img);
+    }
+
+    var top = document.createElement('div');
+    top.className = 'ctop';
+    var tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = item.tag || 'SITE';
+    var host = document.createElement('span');
+    host.className = 'host';
+    host.textContent = item.host || hostOf(item.url);
+    top.appendChild(tag);
+    top.appendChild(host);
+    a.appendChild(top);
+
+    var name = document.createElement('div');
+    name.className = 'cname';
+    name.textContent = item.name || hostOf(item.url);
+    a.appendChild(name);
+
+    if (item.description) {
+      var desc = document.createElement('p');
+      desc.className = 'cdesc';
+      desc.textContent = item.description;
+      a.appendChild(desc);
+    }
+
+    var go = document.createElement('span');
+    go.className = 'go';
+    go.textContent = '↗';
+    a.appendChild(go);
+
+    return a;
+  }
+
+  function renderMutual(data) {
+    var items = (data && data.items) || [];
+    items = items.filter(function (it) {
+      return it && it.url && /^https?:\/\//i.test(it.url);
+    });
+
+    if (el.gridState && el.gridState.parentNode) el.gridState.parentNode.removeChild(el.gridState);
+
+    var frag = document.createDocumentFragment();
+    items.forEach(function (it) { frag.appendChild(makeCard(it)); });
+    el.mutualGrid.insertBefore(frag, el.mutualGrid.firstChild);
+
+    var n = items.length;
+    el.statCount.textContent = n < 10 ? '0' + n : String(n);
+    el.mutualMeta.textContent = n + ' sites ・ 募集中';
+
+    var upd = data && data.updated_at;
+    if (upd) {
+      el.statUpdated.textContent = fmtDay(upd);
+      el.footUpdated.textContent = 'LAST UPDATE ' + fmtDay(upd);
+    }
+  }
+
+  fetch('./links.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(renderMutual)
+    .catch(function () {
+      if (el.gridState) el.gridState.textContent = 'リンク一覧（links.json）を読み込めませんでした。';
+      el.statCount.textContent = '00';
+      el.mutualMeta.textContent = '募集中';
+    });
+})();
+</script>
+</body>
+</html>
