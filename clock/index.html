@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JST CLOCK (JJY / NICT) | www.imoutoid.net</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050508;
+      --panel: #0c0d14;
+      --border: #25283d;
+      --cyan: #00ffff;
+      --magenta: #ff2bd6;
+      --green: #39ff9e;
+      --amber: #ffd166;
+      --text: #e8ecf8;
+      --muted: #8a92b2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DotGothic16", "Share Tech Mono", monospace;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      z-index: 10;
+    }
+
+    .wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .clock-box {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(180deg, rgba(16, 18, 30, 0.96), rgba(8, 9, 15, 0.98));
+      border: 1px solid var(--border);
+      box-shadow:
+        0 0 0 1px rgba(0, 255, 255, 0.14),
+        0 0 24px rgba(0, 255, 255, 0.08),
+        inset 0 0 18px rgba(255, 43, 214, 0.05);
+      padding: 16px 18px;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--cyan);
+      font-family: "Press Start 2P", monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .dot.ok {
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .dot.err {
+      background: var(--magenta);
+      box-shadow: 0 0 10px var(--magenta);
+    }
+
+    .date-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-family: "Share Tech Mono", "DotGothic16", monospace;
+      font-size: 14px;
+      color: #b7c2e6;
+      letter-spacing: 0.08em;
+    }
+
+    .jst-tag {
+      color: var(--magenta);
+      font-size: 11px;
+      font-family: "Press Start 2P", monospace;
+    }
+
+    .time-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 0 8px;
+      font-family: "Share Tech Mono", monospace;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .hms {
+      font-size: clamp(38px, 11vw, 64px);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow:
+        0 0 10px rgba(0, 255, 255, 0.55),
+        -1px 0 rgba(0, 255, 255, 0.55),
+        1px 0 rgba(255, 43, 214, 0.45);
+      letter-spacing: 0.04em;
+    }
+
+    .colon {
+      display: inline-block;
+      color: var(--cyan);
+      transition: opacity 0.08s;
+    }
+
+    .ms-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 44px;
+    }
+
+    .ms {
+      font-size: clamp(14px, 3.6vw, 20px);
+      color: var(--cyan);
+      opacity: 0.9;
+    }
+
+    .sub-bar {
+      width: 42px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .sub-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(138, 146, 178, 0.28);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .meta-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: "Share Tech Mono", "DotGothic16", monospace;
+    }
+
+    .meta-info strong {
+      color: var(--text);
+      font-weight: normal;
+    }
+
+    .sync-btn {
+      appearance: none;
+      background: rgba(0, 255, 255, 0.08);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 255, 255, 0.45);
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      padding: 6px 9px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .sync-btn:hover {
+      background: rgba(0, 255, 255, 0.18);
+    }
+
+    .sync-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Compact mode for embedding in Google Sites header/top */
+    body.compact .wrap {
+      min-height: auto;
+      padding: 6px;
+    }
+
+    body.compact .clock-box {
+      padding: 10px 14px;
+    }
+
+    body.compact .meta-row {
+      padding-top: 6px;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="clock-box" aria-label="Japan Standard Time Realtime Clock">
+      <div class="top-bar">
+        <span class="badge"><span id="statusDot" class="dot"></span>JJY / NICT JST</span>
+        <span id="serverLabel">SYNCING...</span>
+      </div>
+
+      <div class="date-row">
+        <span id="dateText">----.--.-- (---)</span>
+        <span class="jst-tag">UTC+9</span>
+      </div>
+
+      <div class="time-row">
+        <div class="hms" aria-live="off">
+          <span id="hh">--</span><span id="c1" class="colon">:</span><span id="mm">--</span><span id="c2" class="colon">:</span><span id="ss">--</span>
+        </div>
+        <div class="ms-wrap">
+          <span id="msText" class="ms">.---</span>
+          <div class="sub-bar"><div id="subFill" class="sub-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-info">
+          <span>RTT: <strong id="rttText">--</strong></span>
+          <span>PC差: <strong id="offsetText">--</strong></span>
+          <span>MODE: <strong id="modeText">NICT</strong></span>
+        </div>
+        <button id="syncBtn" class="sync-btn" type="button">RE-SYNC</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      if (params.get("compact") === "1") {
+        document.body.classList.add("compact");
+      }
+
+      const NICT_ENDPOINTS = [
+        "https://3fe5a5f690efc790d4764f1c528a4ebb89fa4168.nict.go.jp/cgi-bin/json",
+        "https://67495dde3b39c2991829589f0101ab7a035eecf5.nict.go.jp/cgi-bin/json",
+        "https://08a08e3a6edef4ba7a0c055a42d8e1ba2597f2b5.nict.go.jp/cgi-bin/json"
+      ];
+
+      const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+      const statusDot = document.getElementById("statusDot");
+      const serverLabel = document.getElementById("serverLabel");
+      const dateText = document.getElementById("dateText");
+      const hhEl = document.getElementById("hh");
+      const mmEl = document.getElementById("mm");
+      const ssEl = document.getElementById("ss");
+      const c1El = document.getElementById("c1");
+      const c2El = document.getElementById("c2");
+      const msText = document.getElementById("msText");
+      const subFill = document.getElementById("subFill");
+      const rttText = document.getElementById("rttText");
+      const offsetText = document.getElementById("offsetText");
+      const modeText = document.getElementById("modeText");
+      const syncBtn = document.getElementById("syncBtn");
+
+      let baseServerMs = Date.now();
+      let basePerfMs = performance.now();
+      let synced = false;
+      let syncing = false;
+      let lastSecond = -1;
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function pad3(n) {
+        if (n < 10) return "00" + n;
+        if (n < 100) return "0" + n;
+        return String(n);
+      }
+
+      async function syncWithNict() {
+        if (syncing) return;
+        syncing = true;
+        statusDot.className = "dot";
+        serverLabel.textContent = "SYNCING NICT...";
+
+        for (const url of NICT_ENDPOINTS) {
+          try {
+            const t0 = performance.now();
+            const res = await fetch(url + "?_" + Date.now(), {
+              cache: "no-store",
+              mode: "cors"
+            });
+            if (!res.ok) continue;
+            const data = await res.json();
+            const t1 = performance.now();
+            if (typeof data.st !== "number") continue;
+
+            const rtt = t1 - t0;
+            const estimatedNowMs = data.st * 1000 + rtt / 2;
+            const localNowMs = Date.now();
+            const offsetMs = Math.round(estimatedNowMs - localNowMs);
+
+            baseServerMs = estimatedNowMs;
+            basePerfMs = t1;
+            synced = true;
+
+            statusDot.className = "dot ok";
+            serverLabel.textContent = data.id || "NICT NTP";
+            rttText.textContent = Math.round(rtt) + "ms";
+            offsetText.textContent = (offsetMs >= 0 ? "+" : "") + offsetMs + "ms";
+            modeText.textContent = "JJY/NICT";
+            syncing = false;
+            return;
+          } catch (_) {
+            // Try next NICT server
+          }
+        }
+
+        statusDot.className = "dot err";
+        serverLabel.textContent = "LOCAL FALLBACK";
+        modeText.textContent = "LOCAL";
+        if (!synced) {
+          baseServerMs = Date.now();
+          basePerfMs = performance.now();
+        }
+        syncing = false;
+      }
+
+      function render() {
+        const nowMs = baseServerMs + (performance.now() - basePerfMs);
+        // Convert UTC epoch ms to JST (UTC+9) without depending on client timezone
+        const jst = new Date(nowMs + 9 * 3600 * 1000);
+
+        const y = jst.getUTCFullYear();
+        const m = pad2(jst.getUTCMonth() + 1);
+        const d = pad2(jst.getUTCDate());
+        const w = WEEKDAYS[jst.getUTCDay()];
+        const hh = pad2(jst.getUTCHours());
+        const mm = pad2(jst.getUTCMinutes());
+        const ss = jst.getUTCSeconds();
+        const ms = jst.getUTCMilliseconds();
+
+        if (ss !== lastSecond) {
+          lastSecond = ss;
+          dateText.textContent = y + "." + m + "." + d + " (" + w + ")";
+          hhEl.textContent = hh;
+          mmEl.textContent = mm;
+          ssEl.textContent = pad2(ss);
+        }
+
+        const colonOpacity = ms < 500 ? "1" : "0.45";
+        c1El.style.opacity = colonOpacity;
+        c2El.style.opacity = colonOpacity;
+        msText.textContent = "." + pad3(ms);
+        subFill.style.width = (ms / 10) + "%";
+
+        requestAnimationFrame(render);
+      }
+
+      syncBtn.addEventListener("click", syncWithNict);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          syncWithNict();
+        }
+      });
+
+      syncWithNict();
+      setInterval(syncWithNict, 5 * 60 * 1000);
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
