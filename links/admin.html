@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>imoutoid リンク管理 // ADMIN</title>
+<style>
+  :root {
+    --bg: #07070e;
+    --panel: #10101d;
+    --panel2: #161628;
+    --line: #282844;
+    --cyan: #00e5ff;
+    --magenta: #ff2bd6;
+    --ok: #5cff9d;
+    --err: #ff5c7a;
+    --text: #e6e6f2;
+    --dim: #8b8ba8;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(600px 300px at 10% -5%, rgba(0,229,255,0.08), transparent 60%),
+      radial-gradient(500px 300px at 95% 10%, rgba(255,43,214,0.07), transparent 60%),
+      var(--bg);
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px;
+  }
+  .brand small { font-family: monospace; font-size: 11px; color: var(--cyan); letter-spacing: 0.08em; display: block; }
+  .brand h1 { margin: 0; font-size: 19px; font-weight: 700; }
+  .ext-link {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+    border-radius: 8px; border: 1px solid rgba(0,229,255,0.45);
+    background: rgba(0,229,255,0.08); color: var(--cyan); text-decoration: none; font-size: 13px; font-weight: 600;
+  }
+  .status-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line);
+    font-size: 12px; color: var(--dim); margin-bottom: 14px;
+  }
+  .status-dot { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 600; }
+  .status-dot::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok);
+  }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    padding: 11px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--dim); font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(0,229,255,0.16), rgba(255,43,214,0.14));
+    border-color: var(--cyan); color: #fff;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px;
+  }
+  .card-title {
+    margin: 0 0 14px; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 99px;
+    background: rgba(255,43,214,0.15); color: var(--magenta); border: 1px solid rgba(255,43,214,0.4);
+  }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--dim); margin-bottom: 5px; }
+  input[type="text"], input[type="url"], input[type="password"], textarea {
+    width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--panel2); color: var(--text); font-size: 15px; font-family: inherit; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--cyan); }
+  textarea { min-height: 76px; resize: vertical; }
+  .banner-box {
+    border: 1px dashed var(--line); border-radius: 10px; padding: 12px; background: rgba(0,0,0,0.25);
+    display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+  }
+  .banner-preview { max-width: 100%; height: auto; max-height: 80px; border: 1px solid var(--line); border-radius: 4px; background: #000; display: block; }
+  .file-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .file-label {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px;
+    background: var(--panel2); border: 1px solid var(--line); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .file-label input { display: none; }
+  .btn-primary {
+    width: 100%; padding: 13px 16px; border-radius: 10px; border: none;
+    background: linear-gradient(90deg, var(--cyan), #4fd1ff); color: #05050a; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-secondary {
+    padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--panel2); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-danger {
+    padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,92,122,0.5);
+    background: rgba(255,92,122,0.12); color: var(--err); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .mutual-item {
+    border: 1px solid var(--line); background: var(--panel2); border-radius: 10px;
+    padding: 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .mutual-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mutual-name { font-weight: 700; font-size: 15px; word-break: break-word; }
+  .mutual-tag { font-size: 11px; padding: 2px 7px; border-radius: 4px; background: rgba(0,229,255,0.12); color: var(--cyan); white-space: nowrap; }
+  .mutual-url { font-size: 12px; color: var(--cyan); word-break: break-all; }
+  .mutual-desc { font-size: 13px; color: var(--dim); }
+  .mutual-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
+    background: #141426; border: 1px solid var(--ok); color: #fff; padding: 10px 18px; border-radius: 99px;
+    font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.55); opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 99; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.err { border-color: var(--err); }
+  .hidden { display: none !important; }
+  .hint { font-size: 11px; color: var(--dim); margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <small>IMOUTOID.NET // ADMIN</small>
+      <h1>相互リンク・バナー設定</h1>
+    </div>
+    <a class="ext-link" href="./" target="_blank" rel="noopener">公開ページを開く ↗</a>
+  </header>
+
+  <div id="lockScreen" class="card hidden">
+    <div class="card-title"><span>管理キーを入力</span></div>
+    <div class="field">
+      <label>管理用合言葉</label>
+      <input type="password" id="keyInput" placeholder="管理キーを入力">
+    </div>
+    <button type="button" class="btn-primary" onclick="unlock()">開く</button>
+  </div>
+
+  <div id="mainApp" class="hidden">
+    <div class="status-bar">
+      <span class="status-dot" id="connStatus">読込中...</span>
+      <span id="lastUpdated">更新: --</span>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabSite" onclick="switchTab('site')">自サイト設定</button>
+      <button type="button" class="tab-btn" id="tabMutual" onclick="switchTab('mutual')">相互リンク (<span id="mutualCount">0</span>)</button>
+    </div>
+
+    <section id="panelSite">
+      <div class="card">
+        <div class="card-title">
+          <span>当サイトの基本情報</span>
+          <span class="badge">即時反映</span>
+        </div>
+        <div class="field">
+          <label>サイト名</label>
+          <input type="text" id="siteName" placeholder="imoutoid informal archive">
+        </div>
+        <div class="field">
+          <label>サイトURL（ドメイン）</label>
+          <input type="url" id="siteUrl" placeholder="https://www.imoutoid.net/">
+        </div>
+        <div class="field">
+          <label>紹介文（About）</label>
+          <textarea id="siteDesc" placeholder="imoutoid の音源・記録を集めた非公式アーカイブ"></textarea>
+        </div>
+        <div class="field">
+          <label>バナー画像（URL指定 または 画像ファイル選択）</label>
+          <input type="url" id="siteBannerUrl" placeholder="https://.../banner.png" oninput="updateSiteBannerPreview()">
+          <div class="banner-box" style="margin-top:8px;">
+            <img id="siteBannerPrev" class="banner-preview" src="" alt="バナープレビュー">
+            <div class="file-row">
+              <label class="file-label">
+                📷 スマホから画像を選ぶ
+                <input type="file" accept="image/*" onchange="pickImage(this, 'siteBannerUrl', updateSiteBannerPreview)">
+              </label>
+              <button type="button" class="btn-secondary" onclick="resetDefaultBanner()">初期バナーに戻す</button>
+            </div>
+            <div class="hint">※画像ファイルを選ぶと自動で軽量化してそのままサイトへ反映されます</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>ミニバナー画像URL（88×31用・空なら非表示）</label>
+          <input type="url" id="siteMiniBannerUrl" placeholder="https://.../banner88.png">
+        </div>
+        <button type="button" class="btn-primary" id="btnSaveSite" onclick="saveSite()">サイトに反映する</button>
+      </div>
+    </section>
+
+    <section id="panelMutual" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span id="mutualFormTitle">＋ 相互リンクを追加</span>
+          <button type="button" class="btn-secondary hidden" id="btnCancelEdit" onclick="cancelEdit()">編集をやめる</button>
+        </div>
+        <div class="field">
+          <label>相手のサイト名 *</label>
+          <input type="text" id="mName" placeholder="例：〇〇の音楽ブログ">
+        </div>
+        <div class="field">
+          <label>相手のURL（ドメイン） *</label>
+          <input type="url" id="mUrl" placeholder="https://example.com/">
+        </div>
+        <div class="field">
+          <label>バナー画像（任意・URLまたは画像ファイル）</label>
+          <input type="url" id="mBannerUrl" placeholder="https://example.com/banner.png" oninput="updateMutualBannerPreview()">
+          <div class="banner-box" style="margin-top:8px;">
+            <img id="mBannerPrev" class="banner-preview hidden" src="" alt="相手バナープレビュー">
+            <div class="file-row">
+              <label class="file-label">
+                📷 画像ファイルを選ぶ
+                <input type="file" accept="image/*" onchange="pickImage(this, 'mBannerUrl', updateMutualBannerPreview)">
+              </label>
+              <button type="button" class="btn-secondary" onclick="clearMutualBanner()">画像なし</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>カテゴリタグ（任意）</label>
+          <input type="text" id="mTag" placeholder="例：BLOG / MUSIC / FAN / ARCHIVE">
+        </div>
+        <div class="field">
+          <label>紹介文（任意）</label>
+          <textarea id="mDesc" placeholder="サイトの紹介文"></textarea>
+        </div>
+        <button type="button" class="btn-primary" id="btnSaveMutual" onclick="saveMutual()">追加してサイトに反映する</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>登録済みの相互リンク</span></div>
+        <div id="mutualList"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbze1UpzPUwVYZvxct-sPR6M9CazujgUKlYG08a2YhMGEmWKNmMb1Ou5h6Y9UTUDQ6yH7g/exec";
+const DEFAULT_BANNER = "https://yusei193.github.io/imoutoid-audio/links/banner.png";
+let adminKey = "";
+let appData = { site: {}, mutualLinks: [], relatedLinks: [], updated_at: "" };
+let editingIndex = -1;
+let pendingDeleteIndex = -1;
+
+function showToast(msg, isErr) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (isErr ? " err" : "");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => { t.className = "toast"; }, 2600);
+}
+
+function switchTab(tab) {
+  document.getElementById("tabSite").classList.toggle("active", tab === "site");
+  document.getElementById("tabMutual").classList.toggle("active", tab === "mutual");
+  document.getElementById("panelSite").classList.toggle("hidden", tab !== "site");
+  document.getElementById("panelMutual").classList.toggle("hidden", tab !== "mutual");
+}
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+}
+
+function updateSiteBannerPreview() {
+  const url = document.getElementById("siteBannerUrl").value.trim();
+  const img = document.getElementById("siteBannerPrev");
+  if (url) { img.src = url; img.classList.remove("hidden"); } else { img.classList.add("hidden"); }
+}
+
+function updateMutualBannerPreview() {
+  const url = document.getElementById("mBannerUrl").value.trim();
+  const img = document.getElementById("mBannerPrev");
+  if (url) { img.src = url; img.classList.remove("hidden"); } else { img.classList.add("hidden"); }
+}
+
+function resetDefaultBanner() {
+  document.getElementById("siteBannerUrl").value = DEFAULT_BANNER;
+  updateSiteBannerPreview();
+}
+
+function clearMutualBanner() {
+  document.getElementById("mBannerUrl").value = "";
+  updateMutualBannerPreview();
+}
+
+function pickImage(input, targetId, cb) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      const maxW = 600;
+      let w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      let dataUrl = c.toDataURL("image/png");
+      if (dataUrl.length > 90000) dataUrl = c.toDataURL("image/jpeg", 0.85);
+      document.getElementById(targetId).value = dataUrl;
+      cb();
+      showToast("画像を読み込みました（「反映」で確定）");
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  input.value = "";
+}
+
+function renderAll() {
+  const s = appData.site || {};
+  document.getElementById("siteName").value = s.name || "";
+  document.getElementById("siteUrl").value = s.url || "";
+  document.getElementById("siteDesc").value = s.description || "";
+  document.getElementById("siteBannerUrl").value = s.bannerUrl || "";
+  document.getElementById("siteMiniBannerUrl").value = s.miniBannerUrl || "";
+  updateSiteBannerPreview();
+
+  const upd = appData.updated_at ? appData.updated_at.replace("T", " ").slice(0, 16) : "--";
+  document.getElementById("lastUpdated").textContent = "更新: " + upd;
+
+  const list = appData.mutualLinks || [];
+  document.getElementById("mutualCount").textContent = String(list.length);
+  const box = document.getElementById("mutualList");
+  if (!list.length) {
+    box.innerHTML = '<div style="color:var(--dim);font-size:13px;">まだ登録されていません。上のフォームから追加できます。</div>';
+    return;
+  }
+  box.innerHTML = "";
+  list.forEach((item, idx) => {
+    const el = document.createElement("div");
+    el.className = "mutual-item";
+    const isConfirming = (pendingDeleteIndex === idx);
+    el.innerHTML = `
+      <div class="mutual-head">
+        <div class="mutual-name">${esc(item.name || "(無題)")}</div>
+        ${item.tag ? `<span class="mutual-tag">${esc(item.tag)}</span>` : ""}
+      </div>
+      <div class="mutual-url">${esc(item.url || "")}</div>
+      ${item.bannerUrl ? `<img class="banner-preview" src="${esc(item.bannerUrl)}" alt="">` : ""}
+      ${item.description ? `<div class="mutual-desc">${esc(item.description)}</div>` : ""}
+      <div class="mutual-actions">
+        <button type="button" class="btn-secondary" onclick="startEdit(${idx})">編集</button>
+        ${isConfirming
+          ? `<button type="button" class="btn-danger" onclick="confirmDelete(${idx})">本当に削除して反映</button>
+             <button type="button" class="btn-secondary" onclick="cancelDelete()">やめる</button>`
+          : `<button type="button" class="btn-danger" onclick="askDelete(${idx})">削除</button>`
+        }
+      </div>
+    `;
+    box.appendChild(el);
+  });
+}
+
+async function loadData() {
+  try {
+    const res = await fetch(GAS_URL + "?mode=get&_=" + Date.now());
+    const j = await res.json();
+    if (j.ok && j.data) {
+      appData = j.data;
+      document.getElementById("connStatus").textContent = "即時反映（GAS接続済み）";
+      renderAll();
+    }
+  } catch (e) {
+    document.getElementById("connStatus").textContent = "読込エラー";
+  }
+}
+
+async function postGas(payload) {
+  payload.key = adminKey;
+  const res = await fetch(GAS_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    body: JSON.stringify(payload),
+  });
+  const j = await res.json();
+  if (!j.ok) {
+    if (j.error === "unauthorized") throw new Error("管理キーが違います");
+    throw new Error(j.error || "保存に失敗しました");
+  }
+  return j;
+}
+
+async function saveSite() {
+  const btn = document.getElementById("btnSaveSite");
+  btn.disabled = true; btn.textContent = "反映中...";
+  try {
+    const site = Object.assign({}, appData.site || {}, {
+      name: document.getElementById("siteName").value.trim(),
+      url: document.getElementById("siteUrl").value.trim(),
+      description: document.getElementById("siteDesc").value.trim(),
+      bannerUrl: document.getElementById("siteBannerUrl").value.trim(),
+      miniBannerUrl: document.getElementById("siteMiniBannerUrl").value.trim(),
+    });
+    const j = await postGas({ action: "saveSite", site });
+    appData = j.data;
+    renderAll();
+    showToast("サイトに反映しました！");
+  } catch (e) {
+    showToast(e.message, true);
+  } finally {
+    btn.disabled = false; btn.textContent = "サイトに反映する";
+  }
+}
+
+function startEdit(idx) {
+  const item = (appData.mutualLinks || [])[idx];
+  if (!item) return;
+  editingIndex = idx;
+  document.getElementById("mName").value = item.name || "";
+  document.getElementById("mUrl").value = item.url || "";
+  document.getElementById("mBannerUrl").value = item.bannerUrl || "";
+  document.getElementById("mTag").value = item.tag || "";
+  document.getElementById("mDesc").value = item.description || "";
+  updateMutualBannerPreview();
+  document.getElementById("mutualFormTitle").textContent = "✎ 相互リンクを編集";
+  document.getElementById("btnSaveMutual").textContent = "更新してサイトに反映する";
+  document.getElementById("btnCancelEdit").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function cancelEdit() {
+  editingIndex = -1;
+  document.getElementById("mName").value = "";
+  document.getElementById("mUrl").value = "";
+  document.getElementById("mBannerUrl").value = "";
+  document.getElementById("mTag").value = "";
+  document.getElementById("mDesc").value = "";
+  updateMutualBannerPreview();
+  document.getElementById("mutualFormTitle").textContent = "＋ 相互リンクを追加";
+  document.getElementById("btnSaveMutual").textContent = "追加してサイトに反映する";
+  document.getElementById("btnCancelEdit").classList.add("hidden");
+}
+
+async function saveMutual() {
+  const name = document.getElementById("mName").value.trim();
+  const url = document.getElementById("mUrl").value.trim();
+  if (!name || !url) { showToast("サイト名とURLを入力してください", true); return; }
+  const btn = document.getElementById("btnSaveMutual");
+  btn.disabled = true; btn.textContent = "反映中...";
+  try {
+    const item = {
+      name, url,
+      bannerUrl: document.getElementById("mBannerUrl").value.trim(),
+      tag: document.getElementById("mTag").value.trim(),
+      description: document.getElementById("mDesc").value.trim(),
+    };
+    const isEdit = editingIndex >= 0;
+    const j = await postGas(isEdit ? { action: "updateMutual", index: editingIndex, item } : { action: "addMutual", item });
+    appData = j.data;
+    cancelEdit();
+    renderAll();
+    showToast(isEdit ? "更新してサイトに反映しました！" : "追加してサイトに反映しました！");
+  } catch (e) {
+    showToast(e.message, true);
+  } finally {
+    btn.disabled = false; btn.textContent = editingIndex >= 0 ? "更新してサイトに反映する" : "追加してサイトに反映する";
+  }
+}
+
+function askDelete(idx) { pendingDeleteIndex = idx; renderAll(); }
+function cancelDelete() { pendingDeleteIndex = -1; renderAll(); }
+async function confirmDelete(idx) {
+  pendingDeleteIndex = -1;
+  try {
+    const j = await postGas({ action: "deleteMutual", index: idx });
+    appData = j.data;
+    renderAll();
+    showToast("削除してサイトに反映しました");
+  } catch (e) {
+    showToast(e.message, true);
+  }
+}
+
+function unlock() {
+  const val = document.getElementById("keyInput").value.trim();
+  if (!val) return;
+  adminKey = val;
+  try { localStorage.setItem("imoutoid_links_key", adminKey); } catch (e) {}
+  document.getElementById("lockScreen").classList.add("hidden");
+  document.getElementById("mainApp").classList.remove("hidden");
+  loadData();
+}
+
+(function init() {
+  const m = location.hash.match(/key=([^&]+)/);
+  if (m) {
+    adminKey = decodeURIComponent(m[1]);
+    try { localStorage.setItem("imoutoid_links_key", adminKey); } catch (e) {}
+  } else {
+    try { adminKey = localStorage.getItem("imoutoid_links_key") || ""; } catch (e) {}
+  }
+  if (adminKey) {
+    document.getElementById("mainApp").classList.remove("hidden");
+    loadData();
+  } else {
+    document.getElementById("lockScreen").classList.remove("hidden");
+  }
+})();
+</script>
+</body>
+</html>
