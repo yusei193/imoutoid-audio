@@ -998,11 +998,11 @@
             <div class="af-row" style="grid-column: 1 / -1;">
               <label class="af-label" for="afBannerFile">バナー画像ファイル <b>（任意・URLやHTMLがない人向け）</b></label>
               <div class="af-file">
-                <input id="afBannerFile" class="af-file-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+                <input id="afBannerFile" class="af-file-input" type="file" accept="image/*">
                 <label class="af-file-btn" for="afBannerFile">📷 画像ファイルを選ぶ</label>
                 <button type="button" class="af-sub" id="afBannerClear" hidden>画像をクリア</button>
               </div>
-              <div class="af-hint" style="margin-top:5px;">PNG / JPG / GIF / WebP。選ぶと自動で軽くしてプレビューします（幅400pxまで）。上のURL欄は空のままでOK。</div>
+              <div class="af-hint" style="margin-top:5px;">PNG / JPG / GIF / WebP、スマホの写真もOK（幅400pxまでに軽くします）。選ぶとプレビューが出ます。上のURL欄は空のままでOK。</div>
               <div class="af-banner-prev" id="afBannerPrevWrap" hidden>
                 <img id="afBannerPrev" alt="選んだバナーのプレビュー">
                 <span class="af-hint af-banner-meta" id="afBannerInfo"></span>
@@ -1607,9 +1607,9 @@
   function afPickImage() {
     var file = applyUI.bannerFile && applyUI.bannerFile.files && applyUI.bannerFile.files[0];
     if (!file) return;
-    if (file.type && !/^image\/(png|jpeg|gif|webp)$/i.test(file.type)) {
+    if (file.type && !/^image\//i.test(file.type)) {
       afClearBanner();
-      afFileMsg('PNG / JPG / GIF / WebP の画像を選んでください。', 'err');
+      afFileMsg('画像ファイルを選んでください（PNG / JPG / GIF / WebP など）。', 'err');
       return;
     }
     afFileMsg('画像を読み込んでいます…', '');
