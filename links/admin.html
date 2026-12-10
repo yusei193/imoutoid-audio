@@ -366,12 +366,12 @@ function parseBannerHtml(manual) {
     if (s) { imgEl = img; imgUrl = s; }
   });
 
-  // 3) サイト名: img alt → img title → a title → aのテキスト
+  // 3) サイト名: img alt → img title → a title → aのテキスト（hrefが無効な<a>でも名前は拾う）
+  const anyA = doc.querySelector("a");
   let name = "";
   if (imgEl) name = clean(imgEl.getAttribute("alt")) || clean(imgEl.getAttribute("title"));
-  if (!name && aEl) name = clean(aEl.getAttribute("title"));
-  if (!name && aEl) name = clean(aEl.textContent);
-  if (!name && !aEl) name = clean(doc.body ? doc.body.textContent : "");
+  if (!name && anyA) name = clean(anyA.getAttribute("title"));
+  if (!name && anyA) name = clean(anyA.textContent);
 
   const urlInput = document.getElementById("mUrl");
   const bannerInput = document.getElementById("mBannerUrl");
