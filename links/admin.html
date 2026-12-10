@@ -367,11 +367,16 @@ function parseBannerHtml(manual) {
   });
 
   // 3) サイト名: img alt → img title → a title → aのテキスト（hrefが無効な<a>でも名前は拾う）
+  //    記号だけの断片（入力途中の"</"など）は名前とみなさない
   const anyA = doc.querySelector("a");
+  const nameCandidates = [];
+  if (imgEl) { nameCandidates.push(clean(imgEl.getAttribute("alt")), clean(imgEl.getAttribute("title"))); }
+  if (anyA) { nameCandidates.push(clean(anyA.getAttribute("title")), clean(anyA.textContent)); }
+  const looksLikeName = v => /[0-9A-Za-z\u3040-\u30ff\u4e00-\u9fff]/.test(v);
   let name = "";
-  if (imgEl) name = clean(imgEl.getAttribute("alt")) || clean(imgEl.getAttribute("title"));
-  if (!name && anyA) name = clean(anyA.getAttribute("title"));
-  if (!name && anyA) name = clean(anyA.textContent);
+  for (let i = 0; i < nameCandidates.length; i++) {
+    if (nameCandidates[i] && looksLikeName(nameCandidates[i])) { name = nameCandidates[i]; break; }
+  }
 
   const urlInput = document.getElementById("mUrl");
   const bannerInput = document.getElementById("mBannerUrl");
@@ -397,6 +402,10 @@ function parseBannerHtml(manual) {
     } else {
       nameSkipped = true;
     }
+  } else if (autoNameValue && nameInput.value.trim() === autoNameValue) {
+    // 前回のHTML読み取りで入れた名前が残っていたら、名前のないコードに差し替えた時点で消す
+    nameInput.value = "";
+    autoNameValue = "";
   }
 
   if (!applied.length) {
