@@ -96,6 +96,11 @@ POST `{GAS_ENDPOINT}`（`Content-Type: text/plain` のJSON本文。Apps Script �
 - `hp` はハニーポット。空でないと `{"ok":false,"error":"rejected"}`。
 - 検証: `name` 1〜60文字 / `url` `^https?://` かつ250文字以内 / `bannerUrl` 空または `^https?://` かつ300文字以内 /
   `description` 120文字以内 / `tag` は `SITE` `BLOG` `MUSIC` `LABEL` `ARCHIVE` `OTHER`（不正値・空は `SITE`）。
+- `bannerUrl` には画像ファイルを選んだ場合の data URI も入れられる（`^data:image/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$`、100,000文字以内）。
+  XSS 防止のため `image/svg+xml` などの data URI は `invalid_banner` で弾く。
+- フォームの「📷 画像ファイルを選ぶ」は、`canvas` で幅400pxまで・16,000文字以内に自動で軽量化してから `data:` URI として送る
+  （スクリプトプロパティの残り容量が少ないため小さめ。重すぎて入らないときは縮小を繰り返し、無理ならエラー表示）。
+- `PropertiesService` の保存上限（500KB）に達したときは `{"ok":false,"error":"storage_full"}`。その場合フォームは管理者への連絡を案内する。
 - 既存 `mutualLinks` とURLが一致（末尾スラッシュ・大文字小文字を無視）すると `{"ok":false,"error":"already_registered"}`。
 - 成功時は `{"ok":true,"updated_at":"...","item":{...},"count":12}` を返し、`LockService` で排他して末尾に追加する。
 - 管理者用アクション（`save` / `saveSite` / `addMutual` / `updateMutual` / `deleteMutual`）は従来どおり `key` 必須。
