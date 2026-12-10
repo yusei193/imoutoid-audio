@@ -127,6 +127,11 @@
   .toast.err { border-color: var(--err); }
   .hidden { display: none !important; }
   .hint { font-size: 11px; color: var(--dim); margin-top: 4px; }
+  .parse-status { font-size: 11px; color: var(--dim); margin-top: 6px; word-break: break-word; }
+  .parse-status.ok { color: var(--ok); }
+  .parse-status.err { color: var(--err); }
+  .parse-status.warn { color: var(--magenta); }
+  #mHtmlCode { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; min-height: 84px; }
 </style>
 </head>
 <body>
@@ -207,6 +212,16 @@
           <button type="button" class="btn-secondary hidden" id="btnCancelEdit" onclick="cancelEdit()">編集をやめる</button>
         </div>
         <div class="field">
+          <label>HTMLバナーコードから自動入力（任意）</label>
+          <textarea id="mHtmlCode" placeholder='&lt;a href="https://example.com/"&gt;&lt;img src="https://example.com/banner.png" alt="サイト名"&gt;&lt;/a&gt;' oninput="parseBannerHtml()" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <div class="file-row" style="margin-top:8px;">
+            <button type="button" class="btn-secondary" onclick="parseBannerHtml(true)">読み取る</button>
+            <button type="button" class="btn-secondary" onclick="clearHtmlCode()">HTMLをクリア</button>
+          </div>
+          <div class="parse-status" id="htmlParseStatus"></div>
+          <div class="hint">※相手サイトのバナーコードを貼ると、URL・バナー画像・サイト名を自動でセットします</div>
+        </div>
+        <div class="field">
           <label>相手のサイト名 *</label>
           <input type="text" id="mName" placeholder="例：〇〇の音楽ブログ">
         </div>
@@ -256,6 +271,7 @@ let adminKey = "";
 let appData = { site: {}, mutualLinks: [], relatedLinks: [], updated_at: "" };
 let editingIndex = -1;
 let pendingDeleteIndex = -1;
+let autoNameValue = ""; // HTML読み取りで最後に自動セットしたサイト名（手入力を消さないための判定用）
 
 function showToast(msg, isErr) {
   const t = document.getElementById("toast");
@@ -296,6 +312,106 @@ function resetDefaultBanner() {
 function clearMutualBanner() {
   document.getElementById("mBannerUrl").value = "";
   updateMutualBannerPreview();
+}
+
+/* ---- HTMLバナーコードの自動読み取り ---- */
+function setParseStatus(msg, cls) {
+  const el = document.getElementById("htmlParseStatus");
+  el.textContent = msg || "";
+  el.className = "parse-status" + (cls ? " " + cls : "");
+}
+
+function normalizeParsedUrl(raw, base) {
+  let v = String(raw == null ? "" : raw).trim();
+  if (!v) return "";
+  v = v.replace(/^['\"]+|['\"]+$/g, "").trim();
+  if (!v) return "";
+  if (/^data:image\//i.test(v)) return v;
+  if (/^\/\//.test(v)) return "https:" + v;
+  if (/^https?:\/\//i.test(v)) return v;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return ""; // javascript: などは無視
+  if (base && /^https?:\/\//i.test(base)) {
+    try { return new URL(v, base).href; } catch (e) { return ""; }
+  }
+  return "";
+}
+
+function parseBannerHtml(manual) {
+  const raw = document.getElementById("mHtmlCode").value.trim();
+  if (!raw) {
+    if (manual) setParseStatus("HTMLコードを貼り付けてください", "err");
+    else setParseStatus("");
+    return;
+  }
+
+  let doc = null;
+  try { doc = new DOMParser().parseFromString(raw, "text/html"); } catch (e) { doc = null; }
+  if (!doc) { setParseStatus("HTMLを読み取れませんでした", "err"); return; }
+
+  const clean = v => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+
+  // 1) リンク先URL（hrefの付いた最初の<a>）
+  let aEl = null, href = "";
+  Array.prototype.forEach.call(doc.querySelectorAll("a"), function (a) {
+    if (aEl) return;
+    const h = normalizeParsedUrl(a.getAttribute("href"), "");
+    if (h) { aEl = a; href = h; }
+  });
+
+  // 2) バナー画像（<img>。相対パスはhrefを基準に補完）
+  let imgEl = null, imgUrl = "";
+  Array.prototype.forEach.call(doc.querySelectorAll("img"), function (img) {
+    if (imgEl) return;
+    const s = normalizeParsedUrl(img.getAttribute("src"), href);
+    if (s) { imgEl = img; imgUrl = s; }
+  });
+
+  // 3) サイト名: img alt → img title → a title → aのテキスト
+  let name = "";
+  if (imgEl) name = clean(imgEl.getAttribute("alt")) || clean(imgEl.getAttribute("title"));
+  if (!name && aEl) name = clean(aEl.getAttribute("title"));
+  if (!name && aEl) name = clean(aEl.textContent);
+  if (!name && !aEl) name = clean(doc.body ? doc.body.textContent : "");
+
+  const urlInput = document.getElementById("mUrl");
+  const bannerInput = document.getElementById("mBannerUrl");
+  const nameInput = document.getElementById("mName");
+  const applied = [];
+
+  if (href && urlInput.value.trim() !== href) { urlInput.value = href; applied.push("URL"); }
+  else if (href) applied.push("URL");
+
+  if (imgUrl) {
+    if (bannerInput.value.trim() !== imgUrl) bannerInput.value = imgUrl;
+    updateMutualBannerPreview();
+    applied.push("バナー画像");
+  }
+
+  let nameSkipped = false;
+  if (name) {
+    const cur = nameInput.value.trim();
+    if (!cur || cur === autoNameValue) {
+      nameInput.value = name;
+      autoNameValue = name;
+      applied.push("サイト名");
+    } else {
+      nameSkipped = true;
+    }
+  }
+
+  if (!applied.length) {
+    setParseStatus("URL・バナー画像・サイト名が見つかりませんでした", "err");
+    return;
+  }
+  let msg = applied.join("・") + "をセットしました";
+  if (nameSkipped) msg += "（サイト名は入力済みの値を優先）";
+  if (!name) msg += "（サイト名は見つかりません）";
+  setParseStatus(msg, nameSkipped ? "warn" : "ok");
+}
+
+function clearHtmlCode() {
+  document.getElementById("mHtmlCode").value = "";
+  setParseStatus("");
 }
 
 function pickImage(input, targetId, cb) {
@@ -423,6 +539,9 @@ function startEdit(idx) {
   const item = (appData.mutualLinks || [])[idx];
   if (!item) return;
   editingIndex = idx;
+  autoNameValue = "";
+  document.getElementById("mHtmlCode").value = "";
+  setParseStatus("");
   document.getElementById("mName").value = item.name || "";
   document.getElementById("mUrl").value = item.url || "";
   document.getElementById("mBannerUrl").value = item.bannerUrl || "";
@@ -442,6 +561,9 @@ function cancelEdit() {
   document.getElementById("mBannerUrl").value = "";
   document.getElementById("mTag").value = "";
   document.getElementById("mDesc").value = "";
+  document.getElementById("mHtmlCode").value = "";
+  autoNameValue = "";
+  setParseStatus("");
   updateMutualBannerPreview();
   document.getElementById("mutualFormTitle").textContent = "＋ 相互リンクを追加";
   document.getElementById("btnSaveMutual").textContent = "追加してサイトに反映する";
