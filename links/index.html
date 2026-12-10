@@ -728,6 +728,50 @@
   .af-msg.ok { color: var(--ok); }
   .af-msg.err { color: var(--err); }
 
+  /* ---------- バナー画像ファイル ---------- */
+  .af-file { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .af-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .af-file-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DotGothic16', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    color: #ffd6f6;
+    background: rgba(255,43,214,0.10);
+    border: 1px solid rgba(255,43,214,0.55);
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .af-file-btn:hover,
+  .af-file-btn:focus-visible { background: rgba(255,43,214,0.22); border-color: var(--magenta); color: #fff; }
+  .af-file-input:focus-visible + .af-file-btn { outline: 1px solid var(--cyan); outline-offset: 2px; }
+  .af-banner-prev {
+    margin-top: 8px;
+    border: 1px dashed var(--line);
+    background: #07070d;
+    padding: 8px;
+    text-align: center;
+  }
+  .af-banner-prev img {
+    max-width: 100%;
+    max-height: 120px;
+    display: inline-block;
+    border: 1px solid var(--line);
+    background: #000;
+  }
+  .af-banner-meta { display: block; margin-top: 6px; }
+  [hidden] { display: none !important; }
+
   /* ---------- responsive ---------- */
   @media (max-width: 640px) {
     .linkto { grid-template-columns: 1fr; gap: 12px; }
@@ -926,7 +970,7 @@
           </div>
           <p class="af-lead">
             サイト名とサイトURLを入れて送信すると、このページの一覧にすぐ追加されます。審査はありません。<br>
-            バナーがある場合は、下の欄に貼り付けると自動で入力されます。
+            バナーは、HTMLコードを貼り付けるか、画像ファイルを選ぶだけで登録できます。
           </p>
 
           <div class="af-row">
@@ -950,6 +994,20 @@
             <div class="af-row">
               <label class="af-label" for="afBanner">バナー画像URL <b>（任意）</b></label>
               <input id="afBanner" class="af-input" type="text" maxlength="300" autocomplete="off" inputmode="url" placeholder="https://example.com/banner.png">
+            </div>
+            <div class="af-row" style="grid-column: 1 / -1;">
+              <label class="af-label" for="afBannerFile">バナー画像ファイル <b>（任意・URLやHTMLがない人向け）</b></label>
+              <div class="af-file">
+                <input id="afBannerFile" class="af-file-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+                <label class="af-file-btn" for="afBannerFile">📷 画像ファイルを選ぶ</label>
+                <button type="button" class="af-sub" id="afBannerClear" hidden>画像をクリア</button>
+              </div>
+              <div class="af-hint" style="margin-top:5px;">PNG / JPG / GIF / WebP。選ぶと自動で軽くしてプレビューします（幅400pxまで）。上のURL欄は空のままでOK。</div>
+              <div class="af-banner-prev" id="afBannerPrevWrap" hidden>
+                <img id="afBannerPrev" alt="選んだバナーのプレビュー">
+                <span class="af-hint af-banner-meta" id="afBannerInfo"></span>
+              </div>
+              <div class="af-hint" id="afFileMsg"></div>
             </div>
             <div class="af-row">
               <label class="af-label" for="afTag">カテゴリタグ</label>
@@ -1119,6 +1177,12 @@
     name: document.getElementById('afName'),
     url: document.getElementById('afUrl'),
     banner: document.getElementById('afBanner'),
+    bannerFile: document.getElementById('afBannerFile'),
+    bannerClear: document.getElementById('afBannerClear'),
+    bannerPrevWrap: document.getElementById('afBannerPrevWrap'),
+    bannerPrev: document.getElementById('afBannerPrev'),
+    bannerInfo: document.getElementById('afBannerInfo'),
+    fileMsg: document.getElementById('afFileMsg'),
     desc: document.getElementById('afDesc'),
     count: document.getElementById('afCount'),
     tag: document.getElementById('afTag'),
@@ -1496,7 +1560,11 @@
 
     var got = [];
     if (href) { applyUI.url.value = href; got.push('サイトURL'); }
-    if (imgUrl) { applyUI.banner.value = imgUrl; got.push('バナー画像URL'); }
+    if (imgUrl) {
+      if (afBannerData) afClearBanner();   /* 画像ファイルを選んでいたらURL側に切り替える */
+      applyUI.banner.value = imgUrl;
+      got.push('バナー画像URL');
+    }
     if (name) { applyUI.name.value = name.slice(0, 60); got.push('サイト名'); }
 
     if (!got.length) {
@@ -1510,12 +1578,123 @@
     afParseMsg(got.join('・') + 'を読み取りました' + note, 'ok');
   }
 
+  /* ===== バナー画像ファイル → 軽い data: URI にして登録 =====
+     保存先（スクリプトプロパティ）の残りが少ないので、幅400pxまで・16,000文字以内に抑える */
+  var AF_BANNER_MAX = 16000;
+  var AF_BANNER_WIDTH = 400;
+  var afBannerData = '';
+
+  function afFileMsg(text, cls) {
+    if (!applyUI.fileMsg) return;
+    applyUI.fileMsg.textContent = text || '';
+    applyUI.fileMsg.className = 'af-hint' + (cls ? ' ' + cls : '');
+  }
+
+  function afClearBanner() {
+    afBannerData = '';
+    if (applyUI.bannerFile) applyUI.bannerFile.value = '';
+    if (applyUI.bannerPrevWrap) applyUI.bannerPrevWrap.hidden = true;
+    if (applyUI.bannerClear) applyUI.bannerClear.hidden = true;
+    if (applyUI.bannerInfo) applyUI.bannerInfo.textContent = '';
+    if (applyUI.bannerPrev) applyUI.bannerPrev.removeAttribute('src');
+    if (applyUI.banner) {
+      applyUI.banner.disabled = false;
+      applyUI.banner.placeholder = 'https://example.com/banner.png';
+    }
+    afFileMsg('');
+  }
+
+  function afPickImage() {
+    var file = applyUI.bannerFile && applyUI.bannerFile.files && applyUI.bannerFile.files[0];
+    if (!file) return;
+    if (file.type && !/^image\/(png|jpeg|gif|webp)$/i.test(file.type)) {
+      afClearBanner();
+      afFileMsg('PNG / JPG / GIF / WebP の画像を選んでください。', 'err');
+      return;
+    }
+    afFileMsg('画像を読み込んでいます…', '');
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () { afEncodeBanner(img); };
+      img.onerror = function () {
+        afClearBanner();
+        afFileMsg('この画像は読み込めませんでした。別の画像でお試しください。', 'err');
+      };
+      img.src = String((ev && ev.target && ev.target.result) || '');
+    };
+    reader.onerror = function () {
+      afClearBanner();
+      afFileMsg('画像を読み込めませんでした。別の画像でお試しください。', 'err');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function afEncodeBanner(img) {
+    var nw = img.naturalWidth || img.width;
+    var nh = img.naturalHeight || img.height;
+    if (!nw || !nh) { afClearBanner(); afFileMsg('画像の大きさが読み取れませんでした。', 'err'); return; }
+
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    var w0 = Math.min(AF_BANNER_WIDTH, nw);
+    var widths = [];
+    [1, 0.8, 0.65, 0.5, 0.4].forEach(function (s) {
+      var w = Math.max(96, Math.round(w0 * s));
+      if (w <= nw && widths.indexOf(w) < 0) widths.push(w);
+    });
+    if (!widths.length) widths.push(nw);
+
+    var best = '';
+    var bestW = 0, bestH = 0;
+    for (var i = 0; i < widths.length && !best; i++) {
+      var w = widths[i];
+      var h = Math.max(1, Math.round(nh * w / nw));
+      canvas.width = w; canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+
+      var tries = [];
+      if (w === w0) tries.push(['image/png', null]);
+      tries.push(['image/webp', 0.82], ['image/webp', 0.68], ['image/webp', 0.55],
+                 ['image/jpeg', 0.8], ['image/jpeg', 0.62]);
+      for (var j = 0; j < tries.length; j++) {
+        var type = tries[j][0], q = tries[j][1];
+        var url = q === null ? canvas.toDataURL(type) : canvas.toDataURL(type, q);
+        if (url.indexOf('data:' + type) !== 0) continue;  /* その形式を使えない環境 */
+        if (url.length <= AF_BANNER_MAX) { best = url; bestW = w; bestH = h; break; }
+      }
+    }
+
+    if (!best) {
+      afClearBanner();
+      afFileMsg('この画像は軽くしきれませんでした。もっと小さい画像（バナー用の画像など）でお試しください。', 'err');
+      return;
+    }
+
+    afBannerData = best;
+    if (applyUI.bannerPrev) applyUI.bannerPrev.src = best;
+    if (applyUI.bannerPrevWrap) applyUI.bannerPrevWrap.hidden = false;
+    if (applyUI.bannerClear) applyUI.bannerClear.hidden = false;
+    if (applyUI.bannerInfo) {
+      applyUI.bannerInfo.textContent = 'プレビュー ' + bestW + '×' + bestH + 'px ／ 約 ' +
+        Math.max(1, Math.round(best.length / 1024)) + 'KB に軽量化しました';
+    }
+    if (applyUI.banner) {
+      applyUI.banner.value = '';
+      applyUI.banner.disabled = true;
+      applyUI.banner.placeholder = '画像ファイルを選択済み（この欄は空のままでOK）';
+    }
+    afFileMsg('この画像をバナーとして登録します。下のボタンで送信してください。', 'ok');
+  }
+
   function afErrText(code) {
     switch (code) {
       case 'already_registered': return 'このサイトURLはすでに登録されています。';
       case 'invalid_name': return 'サイト名は1〜60文字で入力してください。';
       case 'invalid_url': return 'サイトURLは http:// または https:// で始まるURLで入力してください。';
-      case 'invalid_banner': return 'バナー画像URLは https:// で始まるURLで入力してください。';
+      case 'invalid_banner': return 'バナー画像は https:// のURLか、PNG / JPG / GIF / WebP の画像ファイルで登録してください。';
+      case 'storage_full': return 'いま保存容量がいっぱいです。お手数ですが X（@imoutoid_arc）までご連絡ください。';
       case 'description_too_long': return '一言紹介は120文字以内にしてください。';
       case 'limit_reached': return 'いま申請が多いようです。少し時間をおいてお試しください。';
       default: return '送信できませんでした。時間をおいて、もう一度お試しください。';
@@ -1528,7 +1707,7 @@
 
     var name = applyUI.name.value.trim();
     var url = applyUI.url.value.trim();
-    var banner = applyUI.banner.value.trim();
+    var banner = afBannerData || applyUI.banner.value.trim();
     var desc = applyUI.desc.value.trim();
     var tag = applyUI.tag ? applyUI.tag.value : 'SITE';
 
@@ -1538,9 +1717,14 @@
       afSetMsg('サイトURLは http:// または https:// で始まる形式で入力してください。', 'err');
       applyUI.url.focus(); return;
     }
-    if (banner && !/^https?:\/\/[^\s]+$/i.test(banner)) {
-      afSetMsg('バナー画像URLは https:// で始まる形式で入力してください。', 'err');
-      applyUI.banner.focus(); return;
+    if (banner && !/^https?:\/\/[^\s]+$/i.test(banner) &&
+        !/^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+\/=]+$/i.test(banner)) {
+      afSetMsg('バナー画像の形式を確認してください（https:// のURLか、画像ファイル）。', 'err');
+      return;
+    }
+    if (banner.indexOf('data:') === 0 && banner.length > 100000) {
+      afSetMsg('バナー画像が大きすぎます。もっと小さい画像でお試しください。', 'err');
+      return;
     }
     if (desc.length > 120) { afSetMsg('一言紹介は120文字以内にしてください。', 'err'); return; }
 
@@ -1568,6 +1752,7 @@
     }).then(function (j) {
       if (!j || !j.ok) { throw new Error(afErrText(j && j.error)); }
       applyUI.form.reset();
+      afClearBanner();
       afCountUp();
       afParseMsg('', '');
       afSetMsg('受け付けました。一覧を読み直しています…', 'ok');
@@ -1594,6 +1779,8 @@
     applyUI.close.addEventListener('click', function () { afSetOpen(false, false); });
   }
   if (applyUI.parseBtn) applyUI.parseBtn.addEventListener('click', afParse);
+  if (applyUI.bannerFile) applyUI.bannerFile.addEventListener('change', afPickImage);
+  if (applyUI.bannerClear) applyUI.bannerClear.addEventListener('click', afClearBanner);
   if (applyUI.desc) applyUI.desc.addEventListener('input', afCountUp);
   if (applyUI.form) applyUI.form.addEventListener('submit', afSubmit);
   afCountUp();
