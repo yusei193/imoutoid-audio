@@ -564,6 +564,169 @@
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   #toast.err { border-color: var(--err); color: var(--err); box-shadow: 0 0 18px rgba(255,92,122,0.25); }
 
+  /* ---------- 相互リンク申請フォーム ---------- */
+  .lcard .actions button {
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    color: var(--silver);
+    background: #0a0a12;
+    cursor: pointer;
+    line-height: 1.5;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .lcard .actions button.apply-open {
+    border-color: rgba(255,43,214,0.55);
+    color: #ffd6f6;
+    background: rgba(255,43,214,0.10);
+  }
+  .lcard .actions button.apply-open:hover {
+    border-color: var(--magenta);
+    color: #fff;
+    background: rgba(255,43,214,0.20);
+  }
+  .lcard .actions button.apply-open[aria-expanded="true"] {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(0,255,255,0.08);
+  }
+
+  .apply-panel { margin-top: 12px; }
+  .apply-form {
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--magenta);
+    background: linear-gradient(180deg, rgba(255,43,214,0.05), rgba(0,0,0,0.25)), var(--panel);
+    padding: 12px 12px 14px;
+    position: relative;
+  }
+  .af-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .af-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--magenta);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .af-title small {
+    font-family: 'DotGothic16', monospace;
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.04em;
+  }
+  .af-close {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 14px;
+    line-height: 1;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .af-close:hover { color: #fff; border-color: var(--cyan); }
+  .af-lead {
+    margin: 0 0 12px;
+    font-size: 11.5px;
+    color: #9a9ab2;
+    line-height: 1.8;
+    border-left: 2px solid var(--line);
+    padding-left: 9px;
+  }
+  .af-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .af-row { margin-bottom: 10px; min-width: 0; }
+  .af-label {
+    display: block;
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .af-label b { color: var(--magenta); font-weight: 400; }
+  .af-input {
+    width: 100%;
+    display: block;
+    font-family: 'DotGothic16', 'MS PGothic', monospace;
+    font-size: 12.5px;
+    color: #e6e6f2;
+    background: #07070d;
+    border: 1px solid var(--line);
+    padding: 7px 9px;
+    line-height: 1.5;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .af-input::placeholder { color: #4a4a60; }
+  .af-input:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 1px rgba(0,255,255,0.22);
+  }
+  textarea.af-input { min-height: 62px; resize: vertical; display: block; }
+  .af-select { background: #07070d; }
+  .af-inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .af-sub {
+    font-family: 'DotGothic16', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+    background: rgba(0,255,255,0.06);
+    border: 1px solid rgba(0,255,255,0.32);
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  .af-sub:hover { background: rgba(0,255,255,0.16); border-color: var(--cyan); }
+  .af-hint { font-size: 10.5px; color: var(--dim); line-height: 1.6; }
+  .af-hint.ok { color: var(--ok); }
+  .af-hint.err { color: var(--err); }
+  .af-count { font-size: 10px; color: #55556b; text-align: right; margin-top: 2px; }
+  .af-hp {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .af-actions { margin-top: 4px; }
+  .af-submit {
+    width: 100%;
+    font-family: 'DotGothic16', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: #001b1b;
+    background: var(--cyan);
+    border: 1px solid var(--cyan);
+    padding: 10px 12px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(0,255,255,0.22);
+    transition: filter 0.15s, transform 0.1s;
+  }
+  .af-submit:hover { filter: brightness(1.08); }
+  .af-submit:active { transform: translateY(1px); }
+  .af-submit:disabled {
+    background: #23233a;
+    border-color: #23233a;
+    color: #7a7a92;
+    cursor: default;
+    box-shadow: none;
+  }
+  .af-msg { margin-top: 9px; font-size: 11.5px; line-height: 1.7; min-height: 1.2em; color: var(--dim); overflow-wrap: anywhere; }
+  .af-msg.ok { color: var(--ok); }
+  .af-msg.err { color: var(--err); }
+
   /* ---------- responsive ---------- */
   @media (max-width: 640px) {
     .linkto { grid-template-columns: 1fr; gap: 12px; }
@@ -587,6 +750,13 @@
     .codebox { padding: 8px; }
     .codebox code { font-size: 10.5px; }
     button.copy { font-size: 7px; padding: 5px 7px; }
+    .af-grid { grid-template-columns: 1fr; gap: 0; }
+    .apply-form { padding: 11px 9px 13px; }
+    .af-submit { font-size: 12px; padding: 11px 10px; }
+    .af-title { font-size: 9px; }
+    .af-title small { font-size: 10px; }
+    .af-input { font-size: 16px; }
+    textarea.af-input { font-size: 13px; }
   }
   @media (max-width: 340px) {
     h1.logo { font-size: 15px; }
@@ -737,16 +907,82 @@
           <div class="cname">現在、相互リンク募集中です</div>
           <p class="cdesc">
             imoutoid や音楽アーカイブ、同世代の個人サイト・ネットレーベル・ブログなど、相互リンクを募集しています。リンクの大きさやジャンルは問いません。<br>
-            下のX、または Contact ページからお気軽にご連絡ください。
+            下のボタンから送信すると、その場でこのページの一覧に追加されます（連絡・確認は不要）。Xや Contact からのご連絡でも歓迎です。
           </p>
           <div class="actions">
+            <button type="button" class="apply-open" id="applyOpen" aria-expanded="false" aria-controls="applyPanel">＋ 相互リンクを申請する（即時反映）</button>
             <a class="mag" id="recruitX" href="https://x.com/imoutoid_arc" target="_blank" rel="noopener">X @imoutoid_arc</a>
             <a id="recruitContact" href="https://www.imoutoid.net/contact" target="_blank" rel="noopener">Contact</a>
           </div>
         </div>
       </div>
+
+      <div class="apply-panel is-hidden" id="applyPanel">
+        <form class="apply-form" id="applyForm" novalidate>
+          <div class="af-head">
+            <span class="af-title">APPLY <small>／ 相互リンク申請（送信で即時反映）</small></span>
+            <button type="button" class="af-close" id="applyClose" aria-label="申請フォームを閉じる">×</button>
+          </div>
+          <p class="af-lead">
+            サイト名とサイトURLを入れて送信すると、このページの一覧にすぐ追加されます。審査はありません。<br>
+            バナーがある場合は、下の欄に貼り付けると自動で入力されます。
+          </p>
+
+          <div class="af-row">
+            <label class="af-label" for="afCode">HTMLバナーコードから自動入力 <b>（任意）</b></label>
+            <textarea id="afCode" class="af-input" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="&lt;a href=&quot;https://example.com/&quot;&gt;&lt;img src=&quot;https://example.com/banner.png&quot; alt=&quot;サイト名&quot;&gt;&lt;/a&gt;"></textarea>
+            <div class="af-inline">
+              <button type="button" class="af-sub" id="afParse">コードを読み取る</button>
+              <span class="af-hint" id="afParseMsg"></span>
+            </div>
+          </div>
+
+          <div class="af-grid">
+            <div class="af-row">
+              <label class="af-label" for="afName">サイト名 <b>（必須）</b></label>
+              <input id="afName" class="af-input" type="text" maxlength="60" autocomplete="off" placeholder="例: 〇〇のホームページ">
+            </div>
+            <div class="af-row">
+              <label class="af-label" for="afUrl">サイトURL <b>（必須）</b></label>
+              <input id="afUrl" class="af-input" type="text" maxlength="250" autocomplete="off" inputmode="url" placeholder="https://example.com/">
+            </div>
+            <div class="af-row">
+              <label class="af-label" for="afBanner">バナー画像URL <b>（任意）</b></label>
+              <input id="afBanner" class="af-input" type="text" maxlength="300" autocomplete="off" inputmode="url" placeholder="https://example.com/banner.png">
+            </div>
+            <div class="af-row">
+              <label class="af-label" for="afTag">カテゴリタグ</label>
+              <select id="afTag" class="af-input af-select">
+                <option value="SITE">SITE ／ サイト・ホームページ</option>
+                <option value="BLOG">BLOG ／ ブログ・日記</option>
+                <option value="MUSIC">MUSIC ／ 音楽・音源</option>
+                <option value="LABEL">LABEL ／ レーベル</option>
+                <option value="ARCHIVE">ARCHIVE ／ アーカイブ・資料</option>
+                <option value="OTHER">OTHER ／ その他</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="af-row">
+            <label class="af-label" for="afDesc">一言紹介 <b>（任意・120文字まで）</b></label>
+            <textarea id="afDesc" class="af-input" rows="3" maxlength="120" placeholder="好きな音楽、サイトの内容など"></textarea>
+            <div class="af-count"><span id="afCount">0</span> / 120</div>
+          </div>
+
+          <div class="af-hp" aria-hidden="true">
+            <label for="afHp">この欄は空のままにしてください</label>
+            <input id="afHp" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="af-actions">
+            <button type="submit" class="af-submit" id="afSubmit">送信してサイトに反映する</button>
+          </div>
+          <div class="af-msg" id="afMsg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
       <p class="note" style="margin-top:14px;">
-        サイト情報・相互リンク・関連リンクはすべて管理用データから自動で描画しています。更新したらこのページを再読み込みすると反映されます。
+        サイト情報・相互リンク・関連リンクはすべて管理用データから自動で描画しています。申請フォームから送信した相互リンクも同じデータに入り、そのまま反映されます。
       </p>
     </div>
   </section>
@@ -869,6 +1105,25 @@
     recruitHost: document.getElementById('recruitHost'),
     recruitX: document.getElementById('recruitX'),
     recruitContact: document.getElementById('recruitContact')
+  };
+
+  var applyUI = {
+    panel: document.getElementById('applyPanel'),
+    open: document.getElementById('applyOpen'),
+    close: document.getElementById('applyClose'),
+    form: document.getElementById('applyForm'),
+    code: document.getElementById('afCode'),
+    parseBtn: document.getElementById('afParse'),
+    parseMsg: document.getElementById('afParseMsg'),
+    name: document.getElementById('afName'),
+    url: document.getElementById('afUrl'),
+    banner: document.getElementById('afBanner'),
+    desc: document.getElementById('afDesc'),
+    count: document.getElementById('afCount'),
+    tag: document.getElementById('afTag'),
+    hp: document.getElementById('afHp'),
+    submit: document.getElementById('afSubmit'),
+    msg: document.getElementById('afMsg')
   };
 
   var SNIPPETS = { url: '', banner: '', text: '', mini: '' };
@@ -1122,6 +1377,11 @@
     var items = validItems(list);
     if (el.mutualState && el.mutualState.parentNode) el.mutualState.parentNode.removeChild(el.mutualState);
 
+    /* 再読み込み時に二重表示にならないよう、既存カードをいったん外す */
+    Array.prototype.slice.call(el.mutualGrid.querySelectorAll('a.lcard')).forEach(function (card) {
+      if (card.parentNode) card.parentNode.removeChild(card);
+    });
+
     /* 募集中カードの手前に並べる */
     var recruit = el.mutualGrid.querySelector('.lcard.recruit');
     var frag = document.createDocumentFragment();
@@ -1147,6 +1407,201 @@
     items.forEach(function (it) { frag.appendChild(makeCard(it)); });
     el.relatedGrid.appendChild(frag);
   }
+
+  /* =====================================================================
+     相互リンク申請フォーム（公開・送信で即時反映）
+     ===================================================================== */
+  function afSetMsg(text, cls) {
+    if (!applyUI.msg) return;
+    applyUI.msg.textContent = text || '';
+    applyUI.msg.className = 'af-msg' + (cls ? ' ' + cls : '');
+  }
+
+  function afParseMsg(text, cls) {
+    if (!applyUI.parseMsg) return;
+    applyUI.parseMsg.textContent = text || '';
+    applyUI.parseMsg.className = 'af-hint' + (cls ? ' ' + cls : '');
+  }
+
+  function afSetOpen(open, scroll) {
+    if (!applyUI.panel) return;
+    applyUI.panel.classList.toggle('is-hidden', !open);
+    if (applyUI.open) {
+      applyUI.open.setAttribute('aria-expanded', open ? 'true' : 'false');
+      applyUI.open.textContent = open ? '－ 申請フォームを閉じる' : '＋ 相互リンクを申請する（即時反映）';
+    }
+    if (open && scroll) {
+      setTimeout(function () {
+        try { applyUI.panel.scrollIntoView({ block: 'start' }); } catch (e) { applyUI.panel.scrollIntoView(); }
+      }, 60);
+    }
+  }
+
+  function afCountUp() {
+    if (!applyUI.count || !applyUI.desc) return;
+    applyUI.count.textContent = String(applyUI.desc.value.length);
+  }
+
+  /* HTMLバナーコードからサイトURL・バナー画像URL・サイト名を拾う */
+  function afNormUrl(raw, base) {
+    var v = String(raw == null ? '' : raw).trim().replace(/^['"]+|['"]+$/g, '').trim();
+    if (!v) return '';
+    if (/^data:/i.test(v)) return '';
+    if (/^\/\//.test(v)) return 'https:' + v;
+    if (/^https?:\/\//i.test(v)) return v;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return '';
+    if (base && /^https?:\/\//i.test(base)) {
+      try { return new URL(v, base).href; } catch (e) { return ''; }
+    }
+    return '';
+  }
+
+  function afParse() {
+    var raw = applyUI.code ? applyUI.code.value.trim() : '';
+    if (!raw) { afParseMsg('HTMLコードを貼り付けてください', 'err'); return; }
+
+    var doc = null;
+    try { doc = new DOMParser().parseFromString(raw, 'text/html'); } catch (e) { doc = null; }
+    if (!doc) { afParseMsg('HTMLを読み取れませんでした', 'err'); return; }
+
+    function clean(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+
+    var i, href = '', imgUrl = '';
+    var as = doc.querySelectorAll('a');
+    for (i = 0; i < as.length; i++) {
+      var h = afNormUrl(as[i].getAttribute('href'), '');
+      if (h) { href = h; break; }
+    }
+    var imgs = doc.querySelectorAll('img');
+    for (i = 0; i < imgs.length; i++) {
+      var s = afNormUrl(imgs[i].getAttribute('src'), href);
+      if (s) { imgUrl = s; break; }
+    }
+
+    var anyA = doc.querySelector('a');
+    var anyImg = doc.querySelector('img');
+    var cands = [];
+    if (anyImg) {
+      cands.push(clean(anyImg.getAttribute('alt')), clean(anyImg.getAttribute('title')));
+    }
+    if (anyA) {
+      cands.push(clean(anyA.getAttribute('title')), clean(anyA.textContent));
+    }
+    var looksName = function (v) { return /[0-9A-Za-z\u3040-\u30ff\u4e00-\u9fff]/.test(v); };
+    var name = '';
+    for (i = 0; i < cands.length; i++) {
+      if (cands[i] && looksName(cands[i])) { name = cands[i]; break; }
+    }
+
+    var got = [];
+    if (href) { applyUI.url.value = href; got.push('サイトURL'); }
+    if (imgUrl) { applyUI.banner.value = imgUrl; got.push('バナー画像URL'); }
+    if (name) { applyUI.name.value = name.slice(0, 60); got.push('サイト名'); }
+
+    if (!got.length) {
+      afParseMsg('リンク先URLと画像が見つかりませんでした。コードをそのまま貼り付けて試してみてください', 'err');
+      return;
+    }
+    var note = '';
+    if (doc.querySelector('img[src^="data:"]')) {
+      note = '（画像データを直に埋め込んだバナーはURLを手入力してください）';
+    }
+    afParseMsg(got.join('・') + 'を読み取りました' + note, 'ok');
+  }
+
+  function afErrText(code) {
+    switch (code) {
+      case 'already_registered': return 'このサイトURLはすでに登録されています。';
+      case 'invalid_name': return 'サイト名は1〜60文字で入力してください。';
+      case 'invalid_url': return 'サイトURLは http:// または https:// で始まるURLで入力してください。';
+      case 'invalid_banner': return 'バナー画像URLは https:// で始まるURLで入力してください。';
+      case 'description_too_long': return '一言紹介は120文字以内にしてください。';
+      case 'limit_reached': return 'いま申請が多いようです。少し時間をおいてお試しください。';
+      default: return '送信できませんでした。時間をおいて、もう一度お試しください。';
+    }
+  }
+
+  function afSubmit(ev) {
+    if (ev) ev.preventDefault();
+    if (!applyUI.submit || applyUI.submit.disabled) return;
+
+    var name = applyUI.name.value.trim();
+    var url = applyUI.url.value.trim();
+    var banner = applyUI.banner.value.trim();
+    var desc = applyUI.desc.value.trim();
+    var tag = applyUI.tag ? applyUI.tag.value : 'SITE';
+
+    if (!name) { afSetMsg('サイト名を入力してください。', 'err'); applyUI.name.focus(); return; }
+    if (name.length > 60) { afSetMsg('サイト名は60文字以内で入力してください。', 'err'); return; }
+    if (!/^https?:\/\/[^\s]+$/i.test(url)) {
+      afSetMsg('サイトURLは http:// または https:// で始まる形式で入力してください。', 'err');
+      applyUI.url.focus(); return;
+    }
+    if (banner && !/^https?:\/\/[^\s]+$/i.test(banner)) {
+      afSetMsg('バナー画像URLは https:// で始まる形式で入力してください。', 'err');
+      applyUI.banner.focus(); return;
+    }
+    if (desc.length > 120) { afSetMsg('一言紹介は120文字以内にしてください。', 'err'); return; }
+
+    applyUI.submit.disabled = true;
+    applyUI.submit.textContent = '送信中…';
+    afSetMsg('送信しています…', '');
+
+    var body = JSON.stringify({
+      action: 'submitMutual',
+      item: { name: name, url: url, bannerUrl: banner, description: desc, tag: tag },
+      hp: applyUI.hp ? applyUI.hp.value : ''
+    });
+
+    function done() {
+      applyUI.submit.disabled = false;
+      applyUI.submit.textContent = '送信してサイトに反映する';
+    }
+
+    fetch(GAS_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      body: body
+    }).then(function (r) {
+      return r.json();
+    }).then(function (j) {
+      if (!j || !j.ok) { throw new Error(afErrText(j && j.error)); }
+      applyUI.form.reset();
+      afCountUp();
+      afParseMsg('', '');
+      afSetMsg('受け付けました。一覧を読み直しています…', 'ok');
+      return load().then(apply).then(function () {
+        afSetMsg('サイトに反映しました。上の一覧に「' + name + '」が追加されています。', 'ok');
+        toast('相互リンクを追加しました');
+        if (el.mutualGrid && el.mutualGrid.scrollIntoView) {
+          setTimeout(function () {
+            try { el.mutualGrid.scrollIntoView({ block: 'start' }); } catch (e) { el.mutualGrid.scrollIntoView(); }
+          }, 120);
+        }
+      });
+    }).catch(function (e) {
+      afSetMsg((e && e.message) ? e.message : '送信できませんでした。時間をおいてお試しください。', 'err');
+    }).then(done, done);
+  }
+
+  if (applyUI.open) {
+    applyUI.open.addEventListener('click', function () {
+      afSetOpen(applyUI.panel.classList.contains('is-hidden'), true);
+    });
+  }
+  if (applyUI.close) {
+    applyUI.close.addEventListener('click', function () { afSetOpen(false, false); });
+  }
+  if (applyUI.parseBtn) applyUI.parseBtn.addEventListener('click', afParse);
+  if (applyUI.desc) applyUI.desc.addEventListener('input', afCountUp);
+  if (applyUI.form) applyUI.form.addEventListener('submit', afSubmit);
+  afCountUp();
+
+  /* URLの末尾が #apply なら申請フォームを開く（募集投稿用の直リンク） */
+  function afOpenFromHash() {
+    if (String(location.hash || '').toLowerCase().indexOf('apply') >= 0) afSetOpen(true, true);
+  }
+  window.addEventListener('hashchange', afOpenFromHash);
 
   /* ===== データ取得 ===== */
   function looksValid(d) {
@@ -1229,6 +1684,8 @@
 
   load().then(apply).catch(function () {
     apply({ data: DATA_DEFAULT, source: 'default' });
+  }).then(function () {
+    afOpenFromHash();
   });
 })();
 </script>
