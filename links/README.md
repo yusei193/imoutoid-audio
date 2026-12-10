@@ -83,3 +83,20 @@ POST `{GAS_ENDPOINT}`（`Content-Type: text/plain` のJSON本文。Apps Script �
 { "action": "save", "site": {...}, "mutualLinks": [...], "relatedLinks": [...] }
 ```
 応答は `{ "ok": true, "updated_at": "..." }` を返す。反映後、ページを再読み込みすると最新が出る。
+
+## 公開の相互リンク申請（`submitMutual`）— フォームから即時反映
+
+`index.html` の「現在、相互リンク募集中です」カード内「＋ 相互リンクを申請する（即時反映）」から開くフォームが、
+管理キーなしで下のアクションをPOSTする。送信後はその場でデータを読み直し、`MUTUAL LINKS` 一覧に新しいカードを出す。
+
+```json
+{ "action": "submitMutual", "item": { "name": "...", "url": "https://...", "bannerUrl": "", "description": "", "tag": "SITE" }, "hp": "" }
+```
+
+- `hp` はハニーポット。空でないと `{"ok":false,"error":"rejected"}`。
+- 検証: `name` 1〜60文字 / `url` `^https?://` かつ250文字以内 / `bannerUrl` 空または `^https?://` かつ300文字以内 /
+  `description` 120文字以内 / `tag` は `SITE` `BLOG` `MUSIC` `LABEL` `ARCHIVE` `OTHER`（不正値・空は `SITE`）。
+- 既存 `mutualLinks` とURLが一致（末尾スラッシュ・大文字小文字を無視）すると `{"ok":false,"error":"already_registered"}`。
+- 成功時は `{"ok":true,"updated_at":"...","item":{...},"count":12}` を返し、`LockService` で排他して末尾に追加する。
+- 管理者用アクション（`save` / `saveSite` / `addMutual` / `updateMutual` / `deleteMutual`）は従来どおり `key` 必須。
+- 募集投稿用の直リンク: `https://yusei193.github.io/imoutoid-audio/links/#apply`（開くとフォームが展開・スクロール）。
