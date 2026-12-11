@@ -423,26 +423,74 @@ function clearHtmlCode() {
   setParseStatus("");
 }
 
+/* 画像ファイル → 軽い data: URI。保存容量（約500KB）を守るため、
+   公開申請フォーム（links/index.html）と同じ「最大幅400px・16,000文字以内」に揃える */
+const BANNER_MAX_CHARS = 16000;
+const BANNER_MAX_WIDTH = 400;
+
 function pickImage(input, targetId, cb) {
   const file = input.files && input.files[0];
   if (!file) return;
+  if (file.type && !/^image\/(png|jpeg|gif|webp)$/i.test(file.type)) {
+    showToast("PNG / JPG / GIF / WebP の画像を選んでください");
+    input.value = "";
+    return;
+  }
   const reader = new FileReader();
   reader.onload = function(ev) {
     const img = new Image();
     img.onload = function() {
-      const maxW = 600;
-      let w = img.width, h = img.height;
-      if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
-      const c = document.createElement("canvas");
-      c.width = w; c.height = h;
-      c.getContext("2d").drawImage(img, 0, 0, w, h);
-      let dataUrl = c.toDataURL("image/png");
-      if (dataUrl.length > 90000) dataUrl = c.toDataURL("image/jpeg", 0.85);
-      document.getElementById(targetId).value = dataUrl;
+      const nw = img.naturalWidth || img.width;
+      const nh = img.naturalHeight || img.height;
+      if (!nw || !nh) { showToast("画像の大きさが読み取れませんでした"); input.value = ""; return; }
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      const w0 = Math.min(BANNER_MAX_WIDTH, nw);
+      const widths = [];
+      [1, 0.8, 0.65, 0.5, 0.4].forEach(function(s) {
+        const w = Math.max(96, Math.round(w0 * s));
+        if (w <= nw && widths.indexOf(w) < 0) widths.push(w);
+      });
+      if (!widths.length) widths.push(nw);
+
+      let best = "", bestW = 0, bestH = 0;
+      for (let i = 0; i < widths.length && !best; i++) {
+        const w = widths[i];
+        const h = Math.max(1, Math.round(nh * w / nw));
+        canvas.width = w; canvas.height = h;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const tries = [];
+        if (w === w0) tries.push(["image/png", null]);
+        tries.push(["image/webp", 0.82], ["image/webp", 0.68], ["image/webp", 0.55],
+                   ["image/jpeg", 0.8], ["image/jpeg", 0.62]);
+        for (let j = 0; j < tries.length; j++) {
+          const type = tries[j][0], q = tries[j][1];
+          const url = q === null ? canvas.toDataURL(type) : canvas.toDataURL(type, q);
+          if (url.indexOf("data:" + type) !== 0) continue;  /* その画像形式を使えない環境 */
+          if (url.length <= BANNER_MAX_CHARS) { best = url; bestW = w; bestH = h; break; }
+        }
+      }
+
+      if (!best) {
+        showToast("この画像は軽くしきれませんでした。もっと小さい画像でお試しください");
+        input.value = "";
+        return;
+      }
+      document.getElementById(targetId).value = best;
       cb();
-      showToast("画像を読み込みました（「反映」で確定）");
+      showToast("画像を読み込みました（" + bestW + "×" + bestH + "px・約" +
+        Math.max(1, Math.round(best.length / 1024)) + "KB。「反映」で確定）");
+    };
+    img.onerror = function() {
+      showToast("この画像は読み込めませんでした。別の画像でお試しください");
+      input.value = "";
     };
     img.src = ev.target.result;
+  };
+  reader.onerror = function() {
+    showToast("画像を読み込めませんでした。別の画像でお試しください");
+    input.value = "";
   };
   reader.readAsDataURL(file);
   input.value = "";
